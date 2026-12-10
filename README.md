@@ -99,7 +99,7 @@ The offline demo card below uses synthetic sample data and says so on the card. 
 | 🔴 red | first trading pool under **2 hours** old · liquidity under **$5,000** · mint authority still active · CoinGecko flags a honeypot · Pandora's engine traces a scam program or scam network |
 | 🟠 amber | under 24 hours old · developer wallet over 20% · freeze authority active · fewer than 100 holders · engine result inconclusive |
 
-Any red gives **HIGH RISK**. Otherwise any amber gives **CAUTION**. Otherwise **NO RED FLAGS FOUND**. If CoinGecko has too little data for the token, the verdict is **NOT ENOUGH DATA**, never a clean result. The card always lists data gaps and says that no red flags does not mean safe. Holder concentration and the largest single wallet's share are deliberately not flags, and neither is liquidity above $5,000: on real coins the biggest wallets are often liquidity pools, locks and exchanges, and a small but established token should not be marked down for being small. These numbers are shown on the card as data. Thresholds live in `pandora_vitals/verdict.py` (`THRESHOLDS`).
+Any red gives **HIGH RISK**. Otherwise any amber gives **CAUTION**. Otherwise **NO RED FLAGS FOUND**. If CoinGecko has too little data for the token, the verdict is **NOT ENOUGH DATA**, never a clean result. The card always lists data gaps and says that no red flags does not mean safe. Thresholds live in `pandora_vitals/verdict.py` (`THRESHOLDS`).
 
 ### How CoinGecko API is used
 
@@ -110,7 +110,7 @@ CoinGecko Onchain data drives the product: without it there is no verdict. The m
 | `/onchain/networks/solana/tokens/{addr}?include=top_pools&include_composition=true` | `total_reserve_in_usd` (liquidity), `launchpad_details` (bonding-curve status), price, FDV, 24h volume, and each top pool's `pool_created_at` and `reserve_in_usd` |
 | `/onchain/networks/solana/tokens/{addr}/pools` | every pool for the token: DEX, creation time, reserves, 24h volume and traders |
 | `/onchain/networks/solana/tokens/{addr}/info` | holder count (data only), mint and freeze authority, honeypot flag, developer holding |
-| `/onchain/networks/solana/tokens/{addr}/top_holders` | the top wallets (up to 40) and their share of supply, shown as data (largest-wallet share) |
+| `/onchain/networks/solana/tokens/{addr}/top_holders` | the top wallets (up to 40) and their share of supply |
 
 * The four calls run in parallel, together with the Pandora engine check.
 * Responses are cached for **60 seconds**, so a repeat scan costs no extra calls. One fresh scan is four API calls.
@@ -158,7 +158,7 @@ The fixtures `fresh_sketchy`, `established` and `partial` in `tests/fixtures` ar
 python -m unittest discover -s tests -v
 ```
 
-46 tests, all offline, using fixtures and mocked transports: URL, header and 40-holder cap; the 60-second cache (including expiry); error handling for 401/403/404/429/500, bad JSON and network failures; threshold boundaries (exactly 2 hours and $5,000 are not red), and that top-10 concentration, the largest single wallet and liquidity above $5,000 never raise a flag at any level; partial and total data loss; the CoinGecko and engine calls overlapping in time; the engine failing without breaking the on-chain half; the alert staying dry unless `PANDORA_SX_LIVE=1`; the key never appearing in any output; and replays of the two real recorded responses (a mature token that lands on CAUTION, and a brand-new token with empty holder data that lands on HIGH RISK).
+46 tests, all offline, using fixtures and mocked transports: URL, header and 40-holder cap; the 60-second cache (including expiry); error handling for 401/403/404/429/500, bad JSON and network failures; threshold boundaries (exactly 2 hours and $5,000 are not red), and that holder concentration never raises a flag at any level; partial and total data loss; the CoinGecko and engine calls overlapping in time; the engine failing without breaking the on-chain half; the alert staying dry unless `PANDORA_SX_LIVE=1`; the key never appearing in any output; and replays of the two real recorded responses (a mature token that lands on CAUTION, and a brand-new token with empty holder data that lands on HIGH RISK).
 
 ### What was built from Dec 1 onward
 
