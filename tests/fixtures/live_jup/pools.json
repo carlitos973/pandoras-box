@@ -1,0 +1,645 @@
+{
+ "_fixture_note": "Recorded from the live CoinGecko Onchain API on 2026-12-10, trimmed to the fields Pandora uses. Data by CoinGecko / GeckoTerminal.",
+ "data": [
+  {
+   "id": "solana_C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
+   "type": "pool",
+   "attributes": {
+    "address": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
+    "name": "JUP / SOL",
+    "pool_created_at": "2024-03-19T03:11:43Z",
+    "reserve_in_usd": "1405228.0716",
+    "volume_usd": {
+     "h24": "854312.049861535"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 345,
+      "sells": 551,
+      "buyers": 98,
+      "sellers": 105,
+      "unique_traders": 162
+     }
+    },
+    "fdv_usd": "1395763254.7323",
+    "market_cap_usd": "675226035.422092"
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+   "type": "pool",
+   "attributes": {
+    "address": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+    "name": "JUP / SOL",
+    "pool_created_at": "2026-05-01T00:00:03Z",
+    "reserve_in_usd": "427080.5723",
+    "volume_usd": {
+     "h24": "1230878.16726188"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 6537,
+      "sells": 5896,
+      "buyers": 953,
+      "sellers": 820,
+      "unique_traders": 1551
+     }
+    },
+    "fdv_usd": "1390617896.15339",
+    "market_cap_usd": "672736873.981364"
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "orca",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_HfgjZDmexhFVD28Vkb1NbQwWeXP3uDcVTLPjSGHmRHhL",
+   "type": "pool",
+   "attributes": {
+    "address": "HfgjZDmexhFVD28Vkb1NbQwWeXP3uDcVTLPjSGHmRHhL",
+    "name": "JUP / USDC",
+    "pool_created_at": "2024-05-27T22:12:00Z",
+    "reserve_in_usd": "180078.3471",
+    "volume_usd": {
+     "h24": "177456.334490615"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 427,
+      "sells": 409,
+      "buyers": 125,
+      "sellers": 111,
+      "unique_traders": 199
+     }
+    },
+    "fdv_usd": "1398802146.90832",
+    "market_cap_usd": "676696155.164195"
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_2QrWsSWrGvoAqkDC5XSGqjS752RWLaopqAaGrbugSxBL",
+   "type": "pool",
+   "attributes": {
+    "address": "2QrWsSWrGvoAqkDC5XSGqjS752RWLaopqAaGrbugSxBL",
+    "name": "JUP / JitoSOL",
+    "pool_created_at": "2024-03-19T03:11:43Z",
+    "reserve_in_usd": "303373.2245",
+    "volume_usd": {
+     "h24": "63219.3409128013"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 248,
+      "sells": 324,
+      "buyers": 49,
+      "sellers": 67,
+      "unique_traders": 86
+     }
+    },
+    "fdv_usd": "1393878157.00119",
+    "market_cap_usd": "674314084.872423"
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_HdsFGjjY46twFKjqHqUyT2bnRS4XCo1HaExts5CSNprU",
+   "type": "pool",
+   "attributes": {
+    "address": "HdsFGjjY46twFKjqHqUyT2bnRS4XCo1HaExts5CSNprU",
+    "name": "JUP / SOL",
+    "pool_created_at": "2024-04-24T11:12:00Z",
+    "reserve_in_usd": "166888.4255",
+    "volume_usd": {
+     "h24": "70811.9246088901"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 217,
+      "sells": 393,
+      "buyers": 63,
+      "sellers": 132,
+      "unique_traders": 174
+     }
+    },
+    "fdv_usd": "1399743473.40025",
+    "market_cap_usd": "677151539.093406"
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_EZVkeboWeXygtq8LMyENHyXdF5wpYrtExRNH9UwB1qYw",
+   "type": "pool",
+   "attributes": {
+    "address": "EZVkeboWeXygtq8LMyENHyXdF5wpYrtExRNH9UwB1qYw",
+    "name": "JUP / SOL 0.05%",
+    "pool_created_at": "2024-02-08T02:04:35Z",
+    "reserve_in_usd": "39701.7393",
+    "volume_usd": {
+     "h24": "139845.041224416"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 3384,
+      "sells": 2399,
+      "buyers": 821,
+      "sellers": 555,
+      "unique_traders": 1212
+     }
+    },
+    "fdv_usd": "1395077257.14785",
+    "market_cap_usd": "674894171.527777"
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "raydium-clmm",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_6cDtJkcJKFEsGDhptmgvy3XtbwyRqnW3GoGcmnwVzJ7U",
+   "type": "pool",
+   "attributes": {
+    "address": "6cDtJkcJKFEsGDhptmgvy3XtbwyRqnW3GoGcmnwVzJ7U",
+    "name": "JUP / bSOL",
+    "pool_created_at": "2024-03-19T03:11:43Z",
+    "reserve_in_usd": "160580.3408",
+    "volume_usd": {
+     "h24": "33768.9075283012"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 128,
+      "sells": 168,
+      "buyers": 34,
+      "sellers": 49,
+      "unique_traders": 58
+     }
+    },
+    "fdv_usd": "1396346034.99231",
+    "market_cap_usd": "675507966.045465"
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_4Ui9QdDNuUaAGqCPcDSp191QrixLzQiLxJ1Gnqvz3szP",
+   "type": "pool",
+   "attributes": {
+    "address": "4Ui9QdDNuUaAGqCPcDSp191QrixLzQiLxJ1Gnqvz3szP",
+    "name": "JUP / USDC",
+    "pool_created_at": "2026-05-01T00:00:03Z",
+    "reserve_in_usd": "34078.8928",
+    "volume_usd": {
+     "h24": "88482.7035238795"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 5666,
+      "sells": 6061,
+      "buyers": 1152,
+      "sellers": 1341,
+      "unique_traders": 2254
+     }
+    },
+    "fdv_usd": "1390192835.36842",
+    "market_cap_usd": "672531243.042396"
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "orca",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_3xNGdc58axYtrJ64STQz5TrdQWVtWHLR888iRBbWZnEe",
+   "type": "pool",
+   "attributes": {
+    "address": "3xNGdc58axYtrJ64STQz5TrdQWVtWHLR888iRBbWZnEe",
+    "name": "MET / JUP",
+    "pool_created_at": "2025-10-25T12:43:00Z",
+    "reserve_in_usd": "114429.9895",
+    "volume_usd": {
+     "h24": "21501.4912190548"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 28,
+      "sells": 52,
+      "buyers": 13,
+      "sellers": 23,
+      "unique_traders": 32
+     }
+    },
+    "fdv_usd": "1394512739.45688",
+    "market_cap_usd": "674621075.756619"
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_Eio6hAieGTAmKgfvbEfbnXke6o5kfEd74tqHm2Z9SFjf",
+   "type": "pool",
+   "attributes": {
+    "address": "Eio6hAieGTAmKgfvbEfbnXke6o5kfEd74tqHm2Z9SFjf",
+    "name": "JUP / SOL",
+    "pool_created_at": "2026-05-01T00:00:03Z",
+    "reserve_in_usd": "16281.5153",
+    "volume_usd": {
+     "h24": "63085.8087837656"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 1985,
+      "sells": 2046,
+      "buyers": 460,
+      "sellers": 531,
+      "unique_traders": 846
+     }
+    },
+    "fdv_usd": "1393892029.55232",
+    "market_cap_usd": "674320795.973081"
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_AUgbdzNob9S8MiVHm4Qruqz3VsZGoqtMZnSzv45juDbL",
+   "type": "pool",
+   "attributes": {
+    "address": "AUgbdzNob9S8MiVHm4Qruqz3VsZGoqtMZnSzv45juDbL",
+    "name": "JUP / USDC",
+    "pool_created_at": "2024-03-19T03:11:43Z",
+    "reserve_in_usd": "77927.6787",
+    "volume_usd": {
+     "h24": "1853.2031685154"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 15,
+      "sells": 19,
+      "buyers": 12,
+      "sellers": 15,
+      "unique_traders": 26
+     }
+    },
+    "fdv_usd": "1402843093.83869",
+    "market_cap_usd": "678651037.24459"
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_BhQEFZCRnWKQ21LEt4DUby7fKynfmLVJcNjfHNqjEF61",
+   "type": "pool",
+   "attributes": {
+    "address": "BhQEFZCRnWKQ21LEt4DUby7fKynfmLVJcNjfHNqjEF61",
+    "name": "JUP / USDC",
+    "pool_created_at": "2024-05-21T15:22:00Z",
+    "reserve_in_usd": "13048.0916",
+    "volume_usd": {
+     "h24": "7861.2196304054"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 437,
+      "sells": 472,
+      "buyers": 152,
+      "sellers": 166,
+      "unique_traders": 271
+     }
+    },
+    "fdv_usd": "1389405099.79578",
+    "market_cap_usd": "672150161.533141"
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_EoFtFBgdBXzKeqZc5dtYGvnKicWEvfEZGTZQM9eFTJ6b",
+   "type": "pool",
+   "attributes": {
+    "address": "EoFtFBgdBXzKeqZc5dtYGvnKicWEvfEZGTZQM9eFTJ6b",
+    "name": "MET / JUP",
+    "pool_created_at": "2025-10-28T04:02:00Z",
+    "reserve_in_usd": "30555.9883",
+    "volume_usd": {
+     "h24": "3335.5768487749"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 254,
+      "sells": 285,
+      "buyers": 90,
+      "sellers": 73,
+      "unique_traders": 129
+     }
+    },
+    "fdv_usd": "1396135846.83729",
+    "market_cap_usd": "675406283.676248"
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_9ZpFyuMaHjSbM8feuarrWf4VZN2gmLxtwEc3e471n1KN",
+   "type": "pool",
+   "attributes": {
+    "address": "9ZpFyuMaHjSbM8feuarrWf4VZN2gmLxtwEc3e471n1KN",
+    "name": "JUP / RAY 0.25%",
+    "pool_created_at": "2024-02-23T20:00:01Z",
+    "reserve_in_usd": "14004.5153",
+    "volume_usd": {
+     "h24": "6951.716030553"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 533,
+      "sells": 584,
+      "buyers": 120,
+      "sellers": 110,
+      "unique_traders": 181
+     }
+    },
+    "fdv_usd": "1392045542.08554",
+    "market_cap_usd": "673427523.845862"
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "raydium-clmm",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_7qt1qBnQ5CNNpMH1no6jYAzuyazP5QWXsUZB7dot5kga",
+   "type": "pool",
+   "attributes": {
+    "address": "7qt1qBnQ5CNNpMH1no6jYAzuyazP5QWXsUZB7dot5kga",
+    "name": "JUP / SOL",
+    "pool_created_at": "2026-05-01T00:01:12Z",
+    "reserve_in_usd": "9576.5293",
+    "volume_usd": {
+     "h24": "7840.917345263"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 1200,
+      "sells": 1223,
+      "buyers": 411,
+      "sellers": 414,
+      "unique_traders": 740
+     }
+    },
+    "fdv_usd": "1393151033.73187",
+    "market_cap_usd": "673962325.674908"
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_6sT1fW2omQZxvUVnfrqSULdrauZ7tGDgdBcZcZF3Fu73",
+   "type": "pool",
+   "attributes": {
+    "address": "6sT1fW2omQZxvUVnfrqSULdrauZ7tGDgdBcZcZF3Fu73",
+    "name": "USDC / JUP",
+    "pool_created_at": "2024-07-06T18:03:51Z",
+    "reserve_in_usd": "7925.8522",
+    "volume_usd": {
+     "h24": "9237.219655563"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 76,
+      "sells": 85,
+      "buyers": 32,
+      "sellers": 39,
+      "unique_traders": 63
+     }
+    },
+    "fdv_usd": "1396989055.88147",
+    "market_cap_usd": "675819039.176389"
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_BdFK8v9bVSe9pSXSdGZfL4pzjRpeSyfrkePGiM1cZEdt",
+   "type": "pool",
+   "attributes": {
+    "address": "BdFK8v9bVSe9pSXSdGZfL4pzjRpeSyfrkePGiM1cZEdt",
+    "name": "JUPCAT / JUP",
+    "pool_created_at": "2026-09-06T10:16:53Z",
+    "reserve_in_usd": "25464.3259",
+    "volume_usd": {
+     "h24": "1130.4060088802"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 9,
+      "sells": 33,
+      "buyers": 6,
+      "sellers": 16,
+      "unique_traders": 19
+     }
+    },
+    "fdv_usd": "1384296934.70261",
+    "market_cap_usd": "669678993.122273"
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "raydium",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_HHMcXebyUakhxnZavV9LBspv8SgsphoEbfhCjz8xPGe1",
+   "type": "pool",
+   "attributes": {
+    "address": "HHMcXebyUakhxnZavV9LBspv8SgsphoEbfhCjz8xPGe1",
+    "name": "JUP / USDC",
+    "pool_created_at": "2024-03-19T03:11:43Z",
+    "reserve_in_usd": "20631.8471",
+    "volume_usd": {
+     "h24": "1288.373693295"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 32,
+      "sells": 19,
+      "buyers": 20,
+      "sellers": 16,
+      "unique_traders": 33
+     }
+    },
+    "fdv_usd": "1398526516.23791",
+    "market_cap_usd": "676562813.779697"
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_3v2am7LrJD3Vc3XN6b6gH8whQqXbR3u2La3N4BdCzxu3",
+   "type": "pool",
+   "attributes": {
+    "address": "3v2am7LrJD3Vc3XN6b6gH8whQqXbR3u2La3N4BdCzxu3",
+    "name": "JUP / PYTH 1%",
+    "pool_created_at": "2024-02-08T02:04:35Z",
+    "reserve_in_usd": "30547.6422",
+    "volume_usd": {
+     "h24": "852.8597396911"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 23,
+      "sells": 95,
+      "buyers": 14,
+      "sellers": 35,
+      "unique_traders": 41
+     }
+    },
+    "fdv_usd": "1396158997.07643",
+    "market_cap_usd": "675417483.028386"
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "raydium-clmm",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_FYmLrqgfrZ6u1Qvfo48wnhGp4HxXeQP7SQB5USQyQCPQ",
+   "type": "pool",
+   "attributes": {
+    "address": "FYmLrqgfrZ6u1Qvfo48wnhGp4HxXeQP7SQB5USQyQCPQ",
+    "name": "JUP / USDC",
+    "pool_created_at": "2024-01-29T08:33:03Z",
+    "reserve_in_usd": "22160.6255",
+    "volume_usd": {
+     "h24": "624.3606515289"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 138,
+      "sells": 155,
+      "buyers": 59,
+      "sellers": 77,
+      "unique_traders": 111
+     }
+    },
+    "fdv_usd": "1400631712.57987",
+    "market_cap_usd": "677581241.063082"
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "orca",
+      "type": "dex"
+     }
+    }
+   }
+  }
+ ]
+}

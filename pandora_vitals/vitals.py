@@ -110,8 +110,10 @@ def build_vitals(raw, now=None):
 
     top_list = []
     if top is not None and top.ok:
-        hl = ((((top.data or {}).get("data") or {}).get("attributes") or {}).get("holders")) or []
-        for x in hl[:40]:
+        td = (top.data or {}).get("data")          # a real response for a brand-new token is {"data": []}
+        ta2 = (td.get("attributes") if isinstance(td, dict) else None) or {}
+        hl = ta2.get("holders") if isinstance(ta2, dict) else None
+        for x in (hl if isinstance(hl, list) else [])[:40]:
             if isinstance(x, dict):
                 top_list.append({"rank": _i(x.get("rank")), "address": x.get("address"), "label": x.get("label"),
                                  "percentage": _f(x.get("percentage"))})

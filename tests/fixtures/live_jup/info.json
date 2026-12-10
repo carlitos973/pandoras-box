@@ -1,0 +1,28 @@
+{
+ "_fixture_note": "Recorded from the live CoinGecko Onchain API on 2026-12-10, trimmed to the fields Pandora uses. Data by CoinGecko / GeckoTerminal.",
+ "data": {
+  "id": "solana_JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+  "type": "token",
+  "attributes": {
+   "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "name": "Jupiter",
+   "symbol": "JUP",
+   "mint_authority": "no",
+   "freeze_authority": "no",
+   "is_honeypot": "unknown",
+   "developer_holding_percentage": "0.0",
+   "gt_score": 89.6103896103896,
+   "gt_verified": true,
+   "holders": {
+    "count": 824806,
+    "distribution_percentage": {
+     "top_10": "64.7005",
+     "11_20": "6.4433",
+     "21_40": "5.6303",
+     "rest": "23.2259"
+    },
+    "last_updated": "2026-12-10T01:17:06Z"
+   }
+  }
+ }
+}

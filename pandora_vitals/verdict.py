@@ -183,6 +183,13 @@ def build_verdict(mint, vitals, engine=None, mode="live", now=None, thresholds=T
 
 
 # ------------------------------------------------------------------ rendering
+def _stamp(d):
+    try:
+        return datetime.fromisoformat(d["generated_at"]).astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    except (KeyError, ValueError):
+        return "time unknown"
+
+
 def render_text(d):
     title = f"{d['headline']}" + (f": ${d['symbol']}" if d.get("symbol") else "")
     if d.get("name"):
@@ -190,7 +197,10 @@ def render_text(d):
     L = []
     if d.get("mode") == "fixture":
         L += ["OFFLINE DEMO: recorded sample data, not a live scan.", ""]
-    L += [f"Pandora's Box verdict - {title}", f"Token mint: {d['mint']}", ""]
+    L += [f"Pandora's Box verdict - {title}", f"Token mint: {d['mint']}"]
+    if d.get("mode") == "live":
+        L.append(f"Live scan of CoinGecko Onchain data, {_stamp(d)}")
+    L.append("")
     n = d["numbers"]
     L.append("Key numbers: " + " | ".join([
         f"age {ago(n['first_pool_age_hours'])}", f"liquidity {usd(n['liquidity_usd'])}",
@@ -221,6 +231,8 @@ def render_html(d):
              ("FDV", usd(n["fdv_usd"])), ("24h volume", usd(n["volume_h24_usd"]))]
     cells = "".join(f"<div><b>{e(v)}</b><small>{e(k)}</small></div>" for k, v in stats)
     banner = '<p class="demo">OFFLINE DEMO: recorded sample data, not a live scan.</p>' if d.get("mode") == "fixture" else ""
+    if d.get("mode") == "live":
+        banner = '<p class="live">Live scan of CoinGecko Onchain data, ' + e(_stamp(d)) + '</p>'
     title = f"{e(d['headline'])}" + (f": ${e(d['symbol'])}" if d.get("symbol") else "")
     return f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>Pandora's Box verdict</title>
 <style>body{{font:16px system-ui,sans-serif;background:#0e1116;color:#e8eaed;margin:0;padding:24px}}
@@ -229,7 +241,7 @@ h1{{font-size:22px;margin:0 0 4px}}.mint{{font:12px monospace;color:#8b94a3;word
 .v-HIGH_RISK h1{{color:#ff5c5c}}.v-CAUTION h1{{color:#ffa94d}}.v-NO_RED_FLAGS h1{{color:#51cf66}}.v-INCOMPLETE h1{{color:#adb5bd}}
 .stats{{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}}.stats div{{background:#0e1116;border-radius:8px;padding:10px}}
 .stats b{{display:block;font-size:17px}}small{{color:#8b94a3}}ul{{padding-left:0;list-style:none}}li{{margin:8px 0}}
-.gaps li{{color:#8b94a3;font-size:14px}}.demo{{background:#3b2f10;color:#ffd43b;padding:8px 12px;border-radius:8px}}
+.gaps li{{color:#8b94a3;font-size:14px}}.demo{{background:#3b2f10;color:#ffd43b;padding:8px 12px;border-radius:8px}}.live{{background:#10301c;color:#69db7c;padding:8px 12px;border-radius:8px}}
 .badge{{display:inline-block;margin-top:14px;padding:6px 10px;border:1px solid #2a303a;border-radius:8px;color:#e8eaed;text-decoration:none;font-size:13px}}
 .disc{{color:#8b94a3;font-size:12px;margin-top:14px}}</style>
 <div class="card v-{e(d['verdict'])}">{banner}<h1>Pandora's Box verdict: {title}</h1><div class="mint">{e(d['mint'])}</div>

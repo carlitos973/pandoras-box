@@ -42,11 +42,25 @@ Why:
 Data by CoinGecko (on-chain data provided by GeckoTerminal) - https://www.coingecko.com/en/api
 ```
 
-(That card is from the offline sample data in `tests/fixtures`, see [Try it offline](#try-it-offline-no-key-needed).)
+#### Live data: two real Solana tokens, scanned with the CoinGecko Onchain API
+
+Both cards below are real scans, run on **Dec 9, 2026 (7:17 PM CT / 2026-12-10 01:17 UTC)** with the CoinGecko Onchain endpoints listed above. No Pandora scam-program trace was attached to these two runs, and each card says so in its data gaps.
+
+**Established token, JUP: CAUTION.** Pool age 34 months, $3.24M liquidity, 824,806 holders. No red flags, but the top 10 wallets hold 64.7% and one wallet holds 24.8%, so it lands on CAUTION. That is the rules working as written, not a softened result.
+
+![Live verdict card for JUP, scanned Dec 9 2026](docs/live-jup-card.png)
+
+**Brand-new token, ZETH (a launchpad token, about 30 seconds old when scanned): HIGH RISK.** First pool under a minute old, $3,041 in liquidity, still on its launchpad bonding curve. CoinGecko had no holder data for it yet, so holders and top-10 show as `unknown` and are listed as data gaps instead of being guessed.
+
+![Live verdict card for ZETH, scanned Dec 9 2026](docs/live-fresh-card.png)
+
+Trimmed recordings of both real responses are in `tests/fixtures/live_jup` and `tests/fixtures/live_fresh` and are replayed by the test suite. Pool age is taken from the oldest pool CoinGecko returns for the token (the pools endpoint returns up to 20), so for tokens with many pools it can understate the true age.
+
+The offline demo card below uses synthetic sample data and says so on the card. It is not a live scan.
 
 ![Verdict card from the offline sample data](docs/offline-demo-card.png)
 
-*The screenshot above is the offline demo. It uses synthetic sample data and says so on the card. It is not a live scan.*
+(That card is from the synthetic fixtures in `tests/fixtures`, see [Try it offline](#try-it-offline-no-key-needed).)
 
 ### The rules
 
@@ -106,7 +120,7 @@ python -m pandora_vitals --fixture established            # old, deep, spread ou
 python -m pandora_vitals --fixture partial --html out.html  # two endpoints missing -> CAUTION with data gaps
 ```
 
-The fixtures in `tests/fixtures` are **synthetic samples shaped like the CoinGecko Onchain API responses**. They are not real market data, the addresses are random, and every offline card is labelled "OFFLINE DEMO".
+The fixtures `fresh_sketchy`, `established` and `partial` in `tests/fixtures` are **synthetic samples shaped like the CoinGecko Onchain API responses**. They are not real market data, the addresses are random, and every offline card is labelled "OFFLINE DEMO". `live_jup` and `live_fresh` are the exception: trimmed recordings of real responses (see above).
 
 ### Tests
 
@@ -114,7 +128,7 @@ The fixtures in `tests/fixtures` are **synthetic samples shaped like the CoinGec
 python -m unittest discover -s tests -v
 ```
 
-33 tests, all offline, using fixtures and mocked transports: URL, header and 40-holder cap; the 60-second cache (including expiry); error handling for 401/403/404/429/500, bad JSON and network failures; threshold boundaries (exactly 2 hours, $5,000 and 65% are not red); partial and total data loss; the CoinGecko and engine calls overlapping in time; the engine failing without breaking the on-chain half; the alert staying dry unless `PANDORA_SX_LIVE=1`; the key never appearing in any output.
+39 tests, all offline, using fixtures and mocked transports: URL, header and 40-holder cap; the 60-second cache (including expiry); error handling for 401/403/404/429/500, bad JSON and network failures; threshold boundaries (exactly 2 hours, $5,000 and 65% are not red); partial and total data loss; the CoinGecko and engine calls overlapping in time; the engine failing without breaking the on-chain half; the alert staying dry unless `PANDORA_SX_LIVE=1`; the key never appearing in any output; and replays of the two real recorded responses (a mature token that lands on CAUTION, and a brand-new token with empty holder data that lands on HIGH RISK).
 
 ### What was built from Dec 1 onward
 
