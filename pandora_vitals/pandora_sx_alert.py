@@ -44,7 +44,7 @@ VERDICT_TEXT = {
     "LOOKALIKE_DOMAIN":     ("🚨", "Lookalike domain: a typo copy of a real project's site"),
     "SCAM":                 ("🚨", "Scam program detected"),
     # Dec 2026: merged verdict from pandora_vitals (CoinGecko on-chain vitals + Pandora engine)
-    "HIGH_RISK":            ("🚨", "High risk: scam-program signals backed by on-chain red flags (age, liquidity, holder concentration)"),
+    "HIGH_RISK":            ("🚨", "High risk: scam-program signals backed by on-chain red flags (pool age, liquidity)"),
     "CAUTION":              ("⚠️", "Caution: on-chain warning signs"),
 }
 # Verdicts that get posted. Caution and anything unknown are not alert-worthy.

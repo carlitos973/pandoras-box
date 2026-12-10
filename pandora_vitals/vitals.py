@@ -149,7 +149,7 @@ def build_vitals(raw, now=None):
         "coingecko_coin_id": ta.get("coingecko_coin_id") or ia.get("coingecko_coin_id"),
         "sources": {k: _status(raw.get(k)) for k in ("token", "pools", "info", "top_holders")},
     }
-    # the concentration figure we judge on: CoinGecko's own top-10 distribution, else the sum of the wallet list
+    # top-10 share, kept as neutral data only (never a flag): CoinGecko's own top-10 distribution, else the sum of the wallet list
     v["top10_pct"] = holders["top_10_pct"] if holders["top_10_pct"] is not None else top10_from_list
     v["top10_source"] = ("info.holders.distribution_percentage.top_10" if holders["top_10_pct"] is not None
                          else ("sum of first 10 in top_holders" if top10_from_list is not None else None))

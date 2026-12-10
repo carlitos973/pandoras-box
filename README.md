@@ -54,19 +54,19 @@ This repository is the entry for the **Long Tail** Solana hackathon (Superteam +
 **New in this repo, built from Dec 1, 2026.** Give it a Solana token mint address. It does two things at the same time:
 
 1. **Pandora engine: the scam-program trace.** It traces what is behind the token: the drainer script, the fake claim-portal network (accounts, domains, timing), lookalike domains and fake payout claims, and links the campaign across tokens and chains. This is what the Receipts above document.
-2. **CoinGecko Onchain layer: the on-chain proof.** It pulls the token's on-chain vitals from the CoinGecko API: how old it is, how much liquidity is behind it, how many holders it has and how concentrated they are.
+2. **CoinGecko Onchain layer: the on-chain proof.** It pulls the token's on-chain vitals from the CoinGecko API: how old it is, how much liquidity is behind it, and how many holders it has (shown as data, not as a flag).
 
 It then merges both into **one plain-English verdict card** that leads with the scam-program findings, followed by the on-chain proof, where every flag points to the number behind it:
 
 ```
 Pandora's Box verdict - HIGH RISK: $FRESHDEMO
-Key numbers: age 38 minutes | liquidity $3,240 | top 10 hold 78.4% | holders 143 | ...
+Key numbers: age 38 minutes | liquidity $3,240 | holders 143 | ...
 Why:
 🔴 Scam-program trace (EXAMPLE DATA): the same fake claim-portal script hit 7 tokens within 21 seconds
 🔴 Claim-portal network (EXAMPLE DATA): 34 posts, 27 accounts and 4 domains
 🔴 Brand new: its first trading pool was created 38 minutes ago (under 2 hours).
 🔴 Thin liquidity: only about $3,240 sits in its pools (under $5,000).
-🔴 Concentrated: the top 10 wallets hold 78.4% of the supply (over 65%).
+🟠 One wallet holds 31.2% of the supply.
 Data by CoinGecko (on-chain data provided by GeckoTerminal) - https://www.coingecko.com/en/api
 ```
 
@@ -80,10 +80,10 @@ The offline demo card below uses synthetic sample data and says so on the card. 
 
 | Level | Trigger |
 |---|---|
-| 🔴 red | first trading pool under **2 hours** old · liquidity under **$5,000** · top 10 wallets hold over **65%** · mint authority still active · CoinGecko flags a honeypot · Pandora's engine traces a scam program or scam network |
-| 🟠 amber | under 24 hours old · liquidity under $25,000 · top 10 over 50% · one wallet over 20% · developer wallet over 20% · freeze authority active · fewer than 100 holders · engine result inconclusive |
+| 🔴 red | first trading pool under **2 hours** old · liquidity under **$5,000** · mint authority still active · CoinGecko flags a honeypot · Pandora's engine traces a scam program or scam network |
+| 🟠 amber | under 24 hours old · liquidity under $25,000 · one wallet over 20% · developer wallet over 20% · freeze authority active · fewer than 100 holders · engine result inconclusive |
 
-Any red gives **HIGH RISK**. Otherwise any amber gives **CAUTION**. Otherwise **NO RED FLAGS FOUND**. If CoinGecko has too little data for the token, the verdict is **NOT ENOUGH DATA**, never a clean result. The card always lists data gaps and says that no red flags does not mean safe. Thresholds live in `pandora_vitals/verdict.py` (`THRESHOLDS`).
+Any red gives **HIGH RISK**. Otherwise any amber gives **CAUTION**. Otherwise **NO RED FLAGS FOUND**. If CoinGecko has too little data for the token, the verdict is **NOT ENOUGH DATA**, never a clean result. The card always lists data gaps and says that no red flags does not mean safe. Holder concentration is deliberately not a flag: on real coins the top 10 wallets are often liquidity pools, locks and exchanges, so a high top-10 share would wrongly flag legitimate tokens. Holder count and the largest-wallet share are shown as data; only the single-wallet and developer-wallet checks above can raise an amber flag from holder data. Thresholds live in `pandora_vitals/verdict.py` (`THRESHOLDS`).
 
 ### How CoinGecko API is used
 
@@ -93,8 +93,8 @@ CoinGecko Onchain data drives the product: without it there is no verdict. The m
 |---|---|
 | `/onchain/networks/solana/tokens/{addr}?include=top_pools&include_composition=true` | `total_reserve_in_usd` (liquidity), `launchpad_details` (bonding-curve status), price, FDV, 24h volume, and each top pool's `pool_created_at` and `reserve_in_usd` |
 | `/onchain/networks/solana/tokens/{addr}/pools` | every pool for the token: DEX, creation time, reserves, 24h volume and traders |
-| `/onchain/networks/solana/tokens/{addr}/info` | holder count and distribution (`top_10`, `11_20`, `21_40`, `rest`), mint and freeze authority, honeypot flag, developer holding |
-| `/onchain/networks/solana/tokens/{addr}/top_holders` | the top wallets (up to 40) and their share of supply |
+| `/onchain/networks/solana/tokens/{addr}/info` | holder count (data only), mint and freeze authority, honeypot flag, developer holding |
+| `/onchain/networks/solana/tokens/{addr}/top_holders` | the top wallets (up to 40) and their share of supply, used for the one-wallet check |
 
 * The four calls run in parallel, together with the Pandora engine check.
 * Responses are cached for **60 seconds**, so a repeat scan costs no extra calls. One fresh scan is four API calls.
@@ -129,7 +129,7 @@ Engine options: `--engine none` (default), `--engine file` (a saved `pandora_sca
 ### Try it offline (no key needed)
 
 ```bash
-python -m pandora_vitals --fixture fresh_sketchy          # young, thin, concentrated token + scam-program trace -> HIGH RISK
+python -m pandora_vitals --fixture fresh_sketchy          # young, thin token + scam-program trace -> HIGH RISK
 python -m pandora_vitals --fixture established            # old, deep, spread out -> NO RED FLAGS FOUND
 python -m pandora_vitals --fixture partial --html out.html  # two endpoints missing -> CAUTION with data gaps
 ```
@@ -142,7 +142,7 @@ The fixtures `fresh_sketchy`, `established` and `partial` in `tests/fixtures` ar
 python -m unittest discover -s tests -v
 ```
 
-41 tests, all offline, using fixtures and mocked transports: URL, header and 40-holder cap; the 60-second cache (including expiry); error handling for 401/403/404/429/500, bad JSON and network failures; threshold boundaries (exactly 2 hours, $5,000 and 65% are not red); partial and total data loss; the CoinGecko and engine calls overlapping in time; the engine failing without breaking the on-chain half; the alert staying dry unless `PANDORA_SX_LIVE=1`; the key never appearing in any output; and replays of the two real recorded responses (a mature token that lands on CAUTION, and a brand-new token with empty holder data that lands on HIGH RISK).
+44 tests, all offline, using fixtures and mocked transports: URL, header and 40-holder cap; the 60-second cache (including expiry); error handling for 401/403/404/429/500, bad JSON and network failures; threshold boundaries (exactly 2 hours and $5,000 are not red), and that top-10 concentration alone never raises a flag at any level; partial and total data loss; the CoinGecko and engine calls overlapping in time; the engine failing without breaking the on-chain half; the alert staying dry unless `PANDORA_SX_LIVE=1`; the key never appearing in any output; and replays of the two real recorded responses (a mature token that lands on CAUTION, and a brand-new token with empty holder data that lands on HIGH RISK).
 
 ### What was built from Dec 1 onward
 

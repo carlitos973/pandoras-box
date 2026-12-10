@@ -25,7 +25,7 @@ class LiveRecordingTests(unittest.TestCase):
         self.assertGreater(n["liquidity_usd"], 3_000_000); self.assertGreater(n["holders_count"], 800_000)
         self.assertAlmostEqual(n["top10_pct"], 64.7005, places=3)
         self.assertGreater(n["first_pool_age_hours"], 24 * 365)
-        self.assertEqual(v["verdict"], "CAUTION")                       # no red flags; top-10 over 50% and one wallet over 20% are amber
+        self.assertEqual(v["verdict"], "CAUTION")                       # no red flags; top-10 concentration is data only, one wallet over 20% is amber
         self.assertEqual({f["code"] for f in v["flags"] if f["level"] == "red"}, set())
         self.assertEqual(c.network_calls, 4)
 
@@ -34,7 +34,7 @@ class LiveRecordingTests(unittest.TestCase):
         self.assertEqual(v["verdict"], "HIGH_RISK")
         self.assertEqual({f["code"] for f in v["flags"] if f["level"] == "red"}, {"very_new", "thin_liquidity"})
         self.assertIsNone(v["numbers"]["top10_pct"])                    # CoinGecko had no holder data yet: shown as a gap, not guessed
-        self.assertTrue(any("top-10" in g for g in v["gaps"]))
+        self.assertFalse(any("top-10" in g for g in v["gaps"]))
         self.assertTrue(any(f["code"] == "bonding_curve" for f in v["flags"]))
 
     def test_jup_with_real_engine_result_shows_no_posting_cluster(self):

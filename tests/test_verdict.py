@@ -20,11 +20,11 @@ def codes(v, level=None):
 
 
 class VerdictTests(unittest.TestCase):
-    def test_fresh_token_is_high_risk_with_the_three_headline_flags(self):
+    def test_fresh_token_is_high_risk_with_the_headline_flags(self):
         v = run("fresh_sketchy")
         self.assertEqual(v["verdict"], "HIGH_RISK")
-        self.assertTrue({"very_new", "thin_liquidity", "concentrated", "scam_program"} <= codes(v, "red"))
-        self.assertIn("38 minutes", v["card_text"]); self.assertIn("$3,240", v["card_text"]); self.assertIn("78.4%", v["card_text"])
+        self.assertTrue({"very_new", "thin_liquidity", "scam_program"} <= codes(v, "red"))
+        self.assertIn("38 minutes", v["card_text"]); self.assertIn("$3,240", v["card_text"]); self.assertNotIn("78.4%", v["card_text"])   # top-10 share is not shown on the card
         self.assertIn("Data by CoinGecko", v["card_text"])
 
     def test_established_token_has_no_red_flags(self):
@@ -36,7 +36,7 @@ class VerdictTests(unittest.TestCase):
     def test_partial_data_degrades_gracefully(self):
         v = run("partial", engine=False)
         self.assertEqual(v["verdict"], "CAUTION")
-        self.assertTrue(any("top-10" in g for g in v["gaps"]))
+        self.assertFalse(any("top-10" in g for g in v["gaps"]))        # holder concentration is data only, never a gap or flag
         self.assertTrue(any("info endpoint" in g for g in v["gaps"]))
         self.assertTrue(any("engine" in g for g in v["gaps"]))
 
@@ -82,12 +82,22 @@ class VerdictTests(unittest.TestCase):
         self.assertIn("new", self.thresholds(first_pool_age_hours=2.0)[1])
         self.assertIn("thin_liquidity", self.thresholds(liquidity_usd=4999.99)[0])
         self.assertNotIn("thin_liquidity", self.thresholds(liquidity_usd=5000)[0])
-        self.assertIn("concentrated", self.thresholds(top10_pct=65.01)[0])
-        self.assertNotIn("concentrated", self.thresholds(top10_pct=65)[0])
-        self.assertIn("fairly_concentrated", self.thresholds(top10_pct=65)[1])
         self.assertIn("mint_authority", self.thresholds(mint_authority="yes")[0])
         self.assertIn("honeypot", self.thresholds(is_honeypot="yes")[0])
         self.assertEqual(self.thresholds(), (set(), set()))      # healthy numbers raise nothing
+
+    def test_top10_concentration_alone_never_raises_a_flag(self):
+        for pct in (0, 27.6, 50.01, 64.7, 65.01, 78.4, 95, 100):
+            red, amber = self.thresholds(top10_pct=pct)
+            self.assertEqual((red, amber), (set(), set()), pct)
+        v = run("fresh_sketchy")                                        # 78.4% top-10 in the fixture
+        self.assertTrue({"concentrated", "fairly_concentrated"}.isdisjoint(codes(v, "red") | codes(v, "amber")))
+        self.assertNotIn("top 10", v["card_text"].lower())
+        self.assertNotIn("Top 10", vd.render_html(v))
+
+    def test_only_age_and_liquidity_are_coingecko_red_numbers(self):
+        self.assertEqual({k for k in vd.THRESHOLDS if k.endswith("_red_hours") or k.endswith("_red_usd") or "red" in k}, {"age_red_hours", "liquidity_red_usd"})
+        self.assertFalse([k for k in vd.THRESHOLDS if "top10" in k])
 
     def test_missing_numbers_never_raise_flags(self):
         self.assertEqual(vd.onchain_flags({}), [])

@@ -2,10 +2,12 @@
 
 Rules are simple, fixed and printed on the card, so every flag can be traced to a number:
 
-  RED    token's first pool is under 2 hours old | liquidity under $5,000 | top 10 wallets hold over 65%
+  RED    token's first pool is under 2 hours old | liquidity under $5,000
          | mint authority still active | flagged as honeypot | Pandora engine traced a scam program / scam network
-  AMBER  under 24 hours old | liquidity under $25,000 | top 10 over 50% | one wallet over 20%
+  AMBER  under 24 hours old | liquidity under $25,000 | one wallet over 20%
          | developer holds over 20% | freeze authority active | engine result inconclusive | under 100 holders
+  Holder concentration (top 10 wallets) is shown as data only and never raises a flag: on real coins the top
+  10 are often liquidity pools, locks and exchanges.
   Overall: any RED -> HIGH_RISK; else any AMBER -> CAUTION; else NO_RED_FLAGS; too little data -> INCOMPLETE.
 
 "NO_RED_FLAGS" is not a safety guarantee, and the card says so.
@@ -18,12 +20,11 @@ from .engine_bridge import AMBER_CODES, OK_CODES, RED_CODES
 THRESHOLDS = {
     "age_red_hours": 2, "age_amber_hours": 24,
     "liquidity_red_usd": 5_000, "liquidity_amber_usd": 25_000,
-    "top10_red_pct": 65, "top10_amber_pct": 50,
     "top_wallet_amber_pct": 20, "dev_amber_pct": 20, "holders_amber_count": 100,
 }
 CG_URL = "https://www.coingecko.com/en/api?utm_source=pandoras-box&utm_medium=referral"
 ATTRIBUTION = "Data by CoinGecko (on-chain data provided by GeckoTerminal) - https://www.coingecko.com/en/api"
-DISCLAIMER = "Not financial advice. No red flags found does not mean safe. Top-10 figures can include liquidity-pool wallets."
+DISCLAIMER = "Not financial advice. No red flags found does not mean safe."
 ICON = {"red": "🔴", "amber": "🟠", "info": "ℹ️", "ok": "🟢"}
 HEADLINE = {"HIGH_RISK": "HIGH RISK", "CAUTION": "CAUTION", "NO_RED_FLAGS": "NO RED FLAGS FOUND", "INCOMPLETE": "NOT ENOUGH DATA"}
 
@@ -82,12 +83,6 @@ def onchain_flags(v, th=THRESHOLDS):
             out.append(_flag("red", "thin_liquidity", f"Thin liquidity: only about {usd(liq)} sits in its pools (under {usd(th['liquidity_red_usd'])}). A small sale can move the price a lot.", "coingecko"))
         elif liq < th["liquidity_amber_usd"]:
             out.append(_flag("amber", "low_liquidity", f"Low liquidity: about {usd(liq)} in its pools (under {usd(th['liquidity_amber_usd'])}).", "coingecko"))
-    t10 = v.get("top10_pct")
-    if t10 is not None:
-        if t10 > th["top10_red_pct"]:
-            out.append(_flag("red", "concentrated", f"Concentrated: the top 10 wallets hold {pct(t10)} of the supply (over {th['top10_red_pct']}%).", "coingecko"))
-        elif t10 > th["top10_amber_pct"]:
-            out.append(_flag("amber", "fairly_concentrated", f"Fairly concentrated: the top 10 wallets hold {pct(t10)} of the supply (over {th['top10_amber_pct']}%).", "coingecko"))
     tw = v.get("top_wallet_pct")
     if tw is not None and tw > th["top_wallet_amber_pct"]:
         out.append(_flag("amber", "whale", f"One wallet holds {pct(tw)} of the supply.", "coingecko"))
@@ -149,10 +144,10 @@ def build_verdict(mint, vitals, engine=None, mode="live", now=None, thresholds=T
     reds = [f for f in flags if f["level"] == "red"]
     ambers = [f for f in flags if f["level"] == "amber"]
 
-    core_missing = [k for k in ("first_pool_age_hours", "liquidity_usd", "top10_pct") if vitals.get(k) is None]
+    core_missing = [k for k in ("first_pool_age_hours", "liquidity_usd") if vitals.get(k) is None]
     gaps = []
     srcs = vitals.get("sources", {})
-    labels = {"first_pool_age_hours": "token/pool age", "liquidity_usd": "liquidity", "top10_pct": "top-10 holder share"}
+    labels = {"first_pool_age_hours": "token/pool age", "liquidity_usd": "liquidity"}
     for k in core_missing:
         gaps.append(f"No {labels[k]} data from CoinGecko for this token.")
     for ep, s in srcs.items():
@@ -209,7 +204,6 @@ def render_text(d):
     n = d["numbers"]
     L.append("Key numbers: " + " | ".join([
         f"age {ago(n['first_pool_age_hours'])}", f"liquidity {usd(n['liquidity_usd'])}",
-        f"top 10 hold {pct(n['top10_pct'])}",
         f"holders {n['holders_count']:,}" if n.get("holders_count") is not None else "holders unknown",
         f"FDV {usd(n['fdv_usd'])}", f"24h volume {usd(n['volume_h24_usd'])}"]))
     L.append("")
@@ -231,8 +225,9 @@ def render_html(d):
     rows = "\n".join(f'<li class="{f["level"]}"><span>{ICON[f["level"]]}</span> {e(f["text"])}</li>' for f in d["flags"])
     gaps = "".join(f"<li>{e(g)}</li>" for g in d["gaps"])
     n = d["numbers"]
-    stats = [("Age", ago(n["first_pool_age_hours"])), ("Liquidity", usd(n["liquidity_usd"])), ("Top 10 hold", pct(n["top10_pct"])),
+    stats = [("Age", ago(n["first_pool_age_hours"])), ("Liquidity", usd(n["liquidity_usd"])),
              ("Holders", f"{n['holders_count']:,}" if n.get("holders_count") is not None else "unknown"),
+             ("Pools", f"{n['pool_count']:,}" if n.get("pool_count") is not None else "unknown"),
              ("FDV", usd(n["fdv_usd"])), ("24h volume", usd(n["volume_h24_usd"]))]
     cells = "".join(f"<div><b>{e(v)}</b><small>{e(k)}</small></div>" for k, v in stats)
     banner = '<p class="demo">OFFLINE DEMO: recorded sample data, not a live scan.</p>' if d.get("mode") == "fixture" else ""
