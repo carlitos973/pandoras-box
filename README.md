@@ -9,7 +9,10 @@
 These are public posts. Each one is a scam program Pandora traced and exposed:
 
 1. **Aug 10, 2026. One script, seven tokens, 21 seconds.** Seven tokens (MANCER, LICKINGCAT, TSLR, VICTOR, TUT, SWIRL, BUCKET) were hit by the same claim-portal script within 21 seconds. https://x.com/Squeezecoinhq/status/2087047446345957383
-2. **Aug 14, 2026. A claim-portal network mapped end to end.** A fake $SQUEEZE claim-portal network of 34 posts, 27 accounts and 4 domains, plus 18 or more other tokens. Reported to ChainPatrol. https://x.com/Squeezecoinhq/status/2088266870415605934
+2. **Aug 14, 2026 (Ethereum, cross-chain impersonation). A claim-portal network mapped end to end.** A fake $SQUEEZE claim-portal network of 34 posts, 27 accounts and 4 domains, plus 18 or more other tokens. Reported to ChainPatrol. https://x.com/Squeezecoinhq/status/2088266870415605934
+   - **Cross-chain impersonation:** the fake claim portals were an Ethereum/EVM impersonation of the real Solana $SQUEEZE token. From the Aug 14 post: "it handed out an Ethereum-format 0x address for a Solana token -- structurally impossible."
+   - **The four drainer domains** (plain text, from the Aug 11 post): claim-yj.netlify.app, evm-xa.netlify.app, squeeze.airdrop15.click, squeeze-evm.airdrop3.click.
+   - **Correction (Aug 11):** the contract addresses in the Aug 10 posts were the projects' real contracts. The domains were the crime. https://x.com/Squeezecoinhq/status/2087196954845384944
 3. **Nov 21, 2026. Cross-chain (XRPL, not Solana).** A fake $ARMY claim portal on a typo lookalike domain. Reported to X. https://x.com/Squeezecoinhq/status/2124399819321967074
 4. **Dec 6, 2026. Fake payout against an empty fund.** The @backpayfi "paid for X history" scam. The account and domain were created 6 minutes apart, and it showed $486K "confirmed" against a $0 reward fund. A victim replied that it explained where his SOL went. https://x.com/Squeezecoinhq/status/2129584821584179549
 
@@ -41,6 +44,12 @@ These are public posts. Each one is a scam program Pandora traced and exposed:
 <p align="center"><img src="docs/receipts/bust5-sowallet-post-666-views.png" alt="SoWallet prize-box post showing 666 views" width="420"> <img src="docs/receipts/bust5-sowallet-prize-box.jpg" alt="SoWallet $30,000 prize box with first-deposit 2x bonus and a Reward Claimed card" width="230"> <img src="docs/receipts/bust5-sowallet-withdrawal-history.jpg" alt="SoWallet withdrawal history: two rejected withdrawals and one marked Approved" width="230"></p>
 
 *Evidence for Receipt 5: the network trace diagram (top), the prize-box post (666 views), the "$30,000 prize box" and first-deposit 2x bonus screen, and a withdrawal history with two rejected withdrawals and one marked "Approved".*
+
+### Pandora as a gate agent
+
+Pandora as a gate agent: she guarded the $SQUEEZE Telegram group and screened users before letting them in. Anyone a little suspect stayed on her watch list, and one spam post got them booted and the spam deleted. The group doesn't allow marketers filling the room with service offers, and anyone who kept at it got booted too. When raiders tried to take the group over, she banned them, kept the receipts and reported them, even at 3 AM.
+
+Sources (Nov 19, 2026): https://x.com/Squeezecoinhq/status/2123476230410215784 and https://x.com/Squeezecoinhq/status/2123477236909277397
 
 Busts 1 to 3 predate the hackathon window. Bust 4 (Dec 6) was made with the existing engine. All five are the track record behind the engine that the new CoinGecko layer now sits beside; they are not part of the Dec 1–15 build.
 

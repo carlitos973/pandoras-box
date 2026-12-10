@@ -7,7 +7,7 @@ from pandora_vitals import pandora_sx_alert as sx, verdict as vd
 from pandora_vitals.engine_bridge import FileEngine
 from pandora_vitals.pipeline import scan
 
-BANNED = re.compile(r"promot|pumper|\bpump\b|shill|raid|chatter|posting[ -]?(cluster|pattern)|coordinated[ -]?(posting|cluster)|fake[ -]?engagement", re.I)
+BANNED = re.compile(r"promot|pumper|\bpump\b|shill|raid(?!ers\b)|chatter|posting[ -]?(cluster|pattern)|coordinated[ -]?(posting|cluster)|fake[ -]?engagement", re.I)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
