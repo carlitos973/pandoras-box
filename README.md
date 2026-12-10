@@ -8,7 +8,7 @@
 
 <p align="center"><img src="docs/squeeze-card.png" alt="Pandora's Box verdict card for $SQUEEZE from live CoinGecko Onchain data: 16 months old, $23K liquidity, 1,119 holders, mint and freeze authority off, developer holds 0.0%, no red flags found" width="640"></p>
 
-*A live CoinGecko Onchain read of the Solana token $SQUEEZE (`AmSLebuF5rPu1GeWswy9TV5baQtQzKVsGGrK5raEbunt`), taken Dec 10, 2026, 02:29 UTC: first pool about 16 months old, about $23K liquidity, 1,119 holders, mint and freeze authority off, developer wallet 0.0%, and no red flags. It is still on its launchpad bonding curve (102% of the way to graduating). Data by CoinGecko.*
+*A live CoinGecko Onchain read of the Solana token $SQUEEZE (`AmSLebuF5rPu1GeWswy9TV5baQtQzKVsGGrK5raEbunt`), taken Dec 10, 2026, 02:29 UTC (Dec 9, 8:29 PM CT): first pool about 16 months old, about $23K liquidity, 1,119 holders, mint and freeze authority off, developer wallet 0.0%, and no red flags. It is still on its launchpad bonding curve (102% of the way to graduating). Data by CoinGecko.*
 
 ## Receipts: five scam-program busts, with the proof links
 
