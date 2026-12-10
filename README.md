@@ -9,8 +9,8 @@
 These are public posts. Each one is a scam program Pandora traced and exposed:
 
 1. **Aug 10, 2026. One script, seven tokens, 21 seconds.** Seven tokens (MANCER, LICKINGCAT, TSLR, VICTOR, TUT, SWIRL, BUCKET) were hit by the same claim-portal script within 21 seconds. https://x.com/Squeezecoinhq/status/2087047446345957383
-2. **Aug 14, 2026 (Ethereum, cross-chain impersonation). A claim-portal network mapped end to end.** A fake $SQUEEZE claim-portal network of 34 posts, 27 accounts and 4 domains, plus 18 or more other tokens. Reported to ChainPatrol. https://x.com/Squeezecoinhq/status/2088266870415605934
-   - **Cross-chain impersonation:** the fake claim portals were an Ethereum/EVM impersonation of the real Solana $SQUEEZE token. From the Aug 14 post: "it handed out an Ethereum-format 0x address for a Solana token -- structurally impossible."
+2. **Aug 14, 2026 (Ethereum, community service). A claim-portal network mapped end to end.** A fake $SQUEEZE claim-portal network of 34 posts, 27 accounts and 4 domains, plus 18 or more other tokens. Reported to ChainPatrol. https://x.com/Squeezecoinhq/status/2088266870415605934
+   - **Community service:** there are several Squeeze tokens, and this claim-portal network's apparent target was a Squeeze token on Ethereum, not ours. Squeeze communities across several networks are under attack from programs like this one. Pandora caught it and mapped it anyway. From the Aug 14 post: "it handed out an Ethereum-format 0x address for a Solana token -- structurally impossible."
    - **The four drainer domains** (plain text, from the Aug 11 post): claim-yj.netlify.app, evm-xa.netlify.app, squeeze.airdrop15.click, squeeze-evm.airdrop3.click.
    - **Correction (Aug 11):** the contract addresses in the Aug 10 posts were the projects' real contracts. The domains were the crime. https://x.com/Squeezecoinhq/status/2087196954845384944
 3. **Nov 21, 2026. Cross-chain (XRPL, not Solana).** A fake $ARMY claim portal on a typo lookalike domain. Reported to X. https://x.com/Squeezecoinhq/status/2124399819321967074
