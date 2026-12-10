@@ -1,7 +1,8 @@
-"""Bridge to the Pandora's Box engine (the pre-existing social / coordination detector).
+"""Bridge to the Pandora's Box engine (the pre-existing scam-program tracer).
 
-The engine looks at X posts for a ticker and reports coordination rings (``SERIAL_PROMOTER_RING``,
-``SYBIL_RING``, ``UNCLEAR``, ``LEGITIMATE``). Running it is a paid call on the operator's side, so this
+The engine looks at X posts for a ticker and reports scam networks behind a token (internal codes
+``SERIAL_PROMOTER_RING``, ``SYBIL_RING``, ``UNCLEAR``, ``LEGITIMATE``). A findings file may also list
+``findings``: plain-English scam-program evidence (drainer script, claim-portal network, lookalike domain). Running it is a paid call on the operator's side, so this
 module never calls it by itself: you pick a provider explicitly.
 
   * ``NullEngine``  - engine not used.
@@ -29,7 +30,7 @@ def valid_query(q):
 
 
 def unavailable(source, reason):
-    return {"available": False, "source": source, "reason": reason, "query": None, "clusters": [], "extra_flags": []}
+    return {"available": False, "source": source, "reason": reason, "query": None, "clusters": [], "findings": []}
 
 
 def normalize(raw, source="file"):
@@ -54,11 +55,11 @@ def normalize(raw, source="file"):
         except (TypeError, ValueError):
             n = 0
         clusters.append({"verdict": code, "account_count": n, "evidence_incomplete": bool(c.get("evidence_incomplete"))})
-    extra = [str(f)[:200] for f in (raw.get("flags") or []) if isinstance(f, str) and f.strip()][:5]
+    extra = [str(f)[:200] for f in (list(raw.get("flags") or []) + list(raw.get("findings") or [])) if isinstance(f, str) and f.strip()][:5]
     corpus = raw.get("corpus") if isinstance(raw.get("corpus"), dict) else {}
     return {"available": True, "source": source, "reason": None, "query": raw.get("query"),
             "posts": corpus.get("posts"), "accounts": corpus.get("accounts"),
-            "clusters": clusters, "extra_flags": extra}
+            "clusters": clusters, "findings": extra}
 
 
 class NullEngine:

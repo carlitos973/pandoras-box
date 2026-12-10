@@ -35,7 +35,7 @@ class PipelineTests(unittest.TestCase):
         v = scan(mint_of("fresh_sketchy"), client=CoinGeckoClient(api_key=FAKE_KEY, transport=slow), engine=SlowEngine(), now=NOW)
         wall = time.monotonic() - t
         self.assertEqual(len([s for s in spans if s[0] == "cg"]), 4)
-        self.assertLess(wall, 0.6)                                    # serial would be >= 1.25 s
+        self.assertLess(wall, 0.6)                                    # in sequence it would be >= 1.25 s
         eng = [s for s in spans if s[0] == "engine"][0]
         self.assertTrue(any(s[1] < eng[2] and eng[1] < s[2] for s in spans if s[0] == "cg"))
         self.assertEqual(v["verdict"], "HIGH_RISK")

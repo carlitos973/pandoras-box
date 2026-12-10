@@ -3,7 +3,7 @@
 Rules are simple, fixed and printed on the card, so every flag can be traced to a number:
 
   RED    token's first pool is under 2 hours old | liquidity under $5,000 | top 10 wallets hold over 65%
-         | mint authority still active | flagged as honeypot | Pandora engine found a coordinated ring
+         | mint authority still active | flagged as honeypot | Pandora engine traced a scam program / scam network
   AMBER  under 24 hours old | liquidity under $25,000 | top 10 over 50% | one wallet over 20%
          | developer holds over 20% | freeze authority active | engine result inconclusive | under 100 holders
   Overall: any RED -> HIGH_RISK; else any AMBER -> CAUTION; else NO_RED_FLAGS; too little data -> INCOMPLETE.
@@ -23,8 +23,7 @@ THRESHOLDS = {
 }
 CG_URL = "https://www.coingecko.com/en/api?utm_source=pandoras-box&utm_medium=referral"
 ATTRIBUTION = "Data by CoinGecko (on-chain data provided by GeckoTerminal) - https://www.coingecko.com/en/api"
-DISCLAIMER = ("Pandora reports observable patterns only. This is not financial advice, and no red flags found "
-              "does not mean safe. Top-10 figures can include liquidity-pool wallets. Check it yourself first.")
+DISCLAIMER = "Not financial advice. No red flags found does not mean safe. Top-10 figures can include liquidity-pool wallets."
 ICON = {"red": "🔴", "amber": "🟠", "info": "ℹ️", "ok": "🟢"}
 HEADLINE = {"HIGH_RISK": "HIGH RISK", "CAUTION": "CAUTION", "NO_RED_FLAGS": "NO RED FLAGS FOUND", "INCOMPLETE": "NOT ENOUGH DATA"}
 
@@ -112,32 +111,34 @@ def onchain_flags(v, th=THRESHOLDS):
 
 
 def engine_flags(e):
+    """Pandora engine findings, worded as scam-program findings. Internal engine codes are not shown."""
     out = []
     if not e or not e.get("available"):
         return out
+    net = {"SERIAL_PROMOTER_RING": "Coordinated scam network: {n} linked accounts spreading the same lure, tied to an operator behind several tokens.",
+           "SYBIL_RING": "Coordinated scam network: {n} linked accounts spreading the same lure."}
     for c in e.get("clusters", []):
         code, n = c["verdict"], c.get("account_count") or 0
         inc = " The evidence is incomplete." if c.get("evidence_incomplete") else ""
         if code in RED_CODES:
-            what = {"SERIAL_PROMOTER_RING": f"Coordinated promotion: {n} accounts pushed matching posts, centred on an account that keeps promoting new tokens.",
-                    "SYBIL_RING": f"Linked accounts: {n} accounts posted copy supplied from off-platform."}.get(
-                code, f"Pandora's engine flagged this token: {code.replace('_', ' ').lower()}.")
+            what = net.get(code, f"Pandora traced a scam program behind this token: {code.replace('_', ' ').lower()}.").format(n=n)
             out.append(_flag("red", code.lower(), what + inc, "pandora"))
         elif code in AMBER_CODES:
-            out.append(_flag("amber", "unclear_coordination", f"Pandora's engine saw matching posts from {n} accounts but could not call it either way.{inc}", "pandora"))
+            out.append(_flag("amber", "unclear_coordination", f"Pandora's engine found {n} linked accounts spreading the same lure but could not settle it either way.{inc}", "pandora"))
         elif code in OK_CODES:
-            out.append(_flag("ok", "organic_raid", "Pandora's engine saw matching posts, but they trace back to the project's own account being amplified, which is normal.", "pandora"))
-    for f in e.get("extra_flags", []):
-        out.append(_flag("red", "engine_note", f, "pandora"))
-    if not e.get("clusters") and not e.get("extra_flags"):
-        out.append(_flag("ok", "no_coordination", "Pandora's engine found no coordinated promotion in the posts it sampled.", "pandora"))
+            out.append(_flag("ok", "no_scam_network", "Pandora's engine checked the posts it sampled and found no scam network behind this token.", "pandora"))
+    for f in e.get("findings", []):
+        out.append(_flag("red", "scam_program", f, "pandora"))
+    if not e.get("clusters") and not e.get("findings"):
+        out.append(_flag("ok", "no_scam_network", "Pandora's engine found no scam network in the posts it sampled.", "pandora"))
     return out
 
 
 # ------------------------------------------------------------------ merge
 def build_verdict(mint, vitals, engine=None, mode="live", now=None, thresholds=THRESHOLDS):
     now = now or datetime.now(timezone.utc)
-    flags = onchain_flags(vitals, thresholds) + engine_flags(engine)
+    # Scam-program findings (Pandora engine) lead; CoinGecko on-chain proof follows.
+    flags = engine_flags(engine) + onchain_flags(vitals, thresholds)
     order = {"red": 0, "amber": 1, "info": 2, "ok": 3}
     flags.sort(key=lambda f: order[f["level"]])
     reds = [f for f in flags if f["level"] == "red"]
@@ -153,7 +154,7 @@ def build_verdict(mint, vitals, engine=None, mode="live", now=None, thresholds=T
         if not s.get("ok") and s.get("error") not in (None, "not_requested"):
             gaps.append(f"CoinGecko {ep} endpoint: {s['error']}.")
     if engine is None or not engine.get("available"):
-        gaps.append("Pandora engine social check not included: " + ((engine or {}).get("reason") or "not run") + ".")
+        gaps.append("Pandora engine scam-program trace not included: " + ((engine or {}).get("reason") or "not run") + ".")
 
     if reds:
         level = "HIGH_RISK"
@@ -197,7 +198,7 @@ def render_text(d):
         f"holders {n['holders_count']:,}" if n.get("holders_count") is not None else "holders unknown",
         f"FDV {usd(n['fdv_usd'])}", f"24h volume {usd(n['volume_h24_usd'])}"]))
     L.append("")
-    shown = [f for f in d["flags"] if f["level"] != "info"] or []
+    shown = [f for f in d["flags"] if f["level"] != "info"]
     if shown:
         L.append("Why:")
         L += [f"{ICON[f['level']]} {f['text']}" for f in shown]

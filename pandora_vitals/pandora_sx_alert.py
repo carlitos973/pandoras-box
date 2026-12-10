@@ -5,8 +5,8 @@ Separate from the engine: nothing in the engine imports this file, and importing
 the engine (or any script) calls:
 
     from pandora_sx_alert import post_alert
-    post_alert({"mint": "<token mint>", "verdict": "SERIAL_PROMOTER_RING",
-                "flags": ["34 accounts posted the same text in 21 seconds"], "symbol": "TOKEN"})
+    post_alert({"mint": "<token mint>", "verdict": "FAKE_CLAIM_PORTAL",
+                "flags": ["34 posts, 27 accounts and 4 domains in one fake claim-portal network"], "symbol": "TOKEN"})
 
 Safety defaults:
   * Sending is OFF unless the environment has PANDORA_SX_LIVE=1. Otherwise post_alert() only formats the card
@@ -32,18 +32,24 @@ MAX_FLAG_LEN = 140
 DEDUPE_SECONDS = 6 * 3600
 MAX_PER_HOUR = 20
 
-# Plain-English names for the engine's verdict codes (cabal_detect.VERDICT_HEADERS) and generic scam verdicts.
+# Plain-English names for the engine's verdict codes (cabal_detect.VERDICT_HEADERS) and scam-program verdicts.
+# Internal codes are unchanged; only the displayed words are. Every displayed line speaks to the scam program.
 VERDICT_TEXT = {
-    "SERIAL_PROMOTER_RING": ("🚨", "Coordinated serial promotion: the same group keeps pushing new tokens"),
-    "SYBIL_RING":           ("🕸️", "Sybil ring: many linked accounts pushing the same message"),
+    "SERIAL_PROMOTER_RING": ("🚨", "Coordinated scam campaign: linked accounts running the same scam script across tokens"),
+    "SYBIL_RING":           ("🚨", "Coordinated scam campaign: many linked accounts spreading the same lure"),
     "DRAINER":              ("🚨", "Wallet drainer: connecting a wallet can empty it"),
     "WALLET_DRAINER":       ("🚨", "Wallet drainer: connecting a wallet can empty it"),
     "FAKE_CLAIM_PORTAL":    ("🚨", "Fake claim portal: a lookalike site built to steal wallet access"),
-    "SCAM":                 ("🚨", "Likely scam"),
-    # Dec 2026: merged verdict from pandora_vitals (CoinGecko on-chain data + Pandora engine)
-    "HIGH_RISK":            ("🚨", "High risk: on-chain red flags (age, liquidity, holder concentration) and/or Pandora engine flags"),
+    "FAKE_REWARD_SITE":     ("🚨", "Fake reward site: a \"get paid\" page built to drain wallets"),
+    "LOOKALIKE_DOMAIN":     ("🚨", "Lookalike domain: a typo copy of a real project's site"),
+    "SCAM":                 ("🚨", "Scam program detected"),
+    # Dec 2026: merged verdict from pandora_vitals (CoinGecko on-chain vitals + Pandora engine)
+    "HIGH_RISK":            ("🚨", "High risk: scam-program signals backed by on-chain red flags (age, liquidity, holder concentration)"),
+    "CAUTION":              ("⚠️", "Caution: on-chain warning signs"),
 }
-ALERT_VERDICTS = set(VERDICT_TEXT)
+# Verdicts that get posted. Caution and anything unknown are not alert-worthy.
+ALERT_VERDICTS = set(VERDICT_TEXT) - {"CAUTION"}
+
 
 _BASE58 = re.compile(r"^[1-9A-HJ-NP-Za-km-z]{32,44}$")
 _lock = threading.Lock()
@@ -74,7 +80,7 @@ def format_card(verdict, example=False):
     if example:
         lines.append("EXAMPLE ONLY, NOT A REAL ALERT. Sample data to show the card format.")
         lines.append("")
-    lines.append(f"{icon} Pandora's Box alert" + (f": {_clean(v['symbol'], 20)}" if v.get("symbol") else ""))
+    lines.append(f"{icon} Pandora's Box scam alert" + (f": {_clean(v['symbol'], 20)}" if v.get("symbol") else ""))
     lines.append(f"Token mint: {mint}")
     lines.append(f"Verdict: {words}")
     if flags:
@@ -84,9 +90,6 @@ def format_card(verdict, example=False):
         lines.append(f"Receipt: {_clean(v['receipt'], 200)}")
     if v.get("source_credit"):
         lines.append(_clean(v["source_credit"], 200))
-    lines.append("")
-    lines.append("Pandora reports observable patterns only. Not financial advice. "
-                 "Check it yourself before you connect a wallet or buy.")
     return "\n".join(lines)
 
 
@@ -155,8 +158,8 @@ if __name__ == "__main__":
     # Command line: print (dry run) or send the labeled EXAMPLE card. Send needs PANDORA_SX_LIVE=1.
     import sys
     sample = {"example": True, "symbol": "EXAMPLE", "mint": "So11111111111111111111111111111111111111112",
-              "verdict": "SERIAL_PROMOTER_RING",
-              "flags": ["EXAMPLE DATA: 12 accounts posted the same text within 30 seconds",
-                        "EXAMPLE DATA: the same group promoted 9 other tokens this month"]}
+              "verdict": "FAKE_CLAIM_PORTAL",
+              "flags": ["EXAMPLE DATA: 34 posts, 27 accounts and 4 domains in one fake claim-portal network",
+                        "EXAMPLE DATA: the same claim-portal script hit 7 tokens within 21 seconds"]}
     r = post_alert(sample, live=("--send" in sys.argv) and os.environ.get("PANDORA_SX_LIVE") == "1")
     print(r["card"]); print({k: v for k, v in r.items() if k != "card"})

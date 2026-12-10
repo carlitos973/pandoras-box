@@ -11,5 +11,9 @@
       "account_count": 14,
       "evidence_incomplete": false
     }
+  ],
+  "findings": [
+    "Scam-program trace (EXAMPLE DATA): the same fake claim-portal script hit 7 tokens within 21 seconds",
+    "Claim-portal network (EXAMPLE DATA): 34 posts, 27 accounts and 4 domains"
   ]
 }
