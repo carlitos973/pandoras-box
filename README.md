@@ -4,7 +4,7 @@
 
 **Pandora's Box is a scam-program hunter for Solana.** It traces the scam program behind a token: the drainer script, the fake claim-portal network (accounts, domains, timing), lookalike domains and fake payout claims, and it links campaigns across tokens and chains. The new **CoinGecko Onchain Vitals & AI Verdict** puts the on-chain proof beside that trace, in one plain-English verdict. Built by Carlos Rivera. Live at https://pandora.squeezecoinhq.com.
 
-## Receipts: four drainer busts, with the proof links
+## Receipts: five scam-program busts, with the proof links
 
 These are public posts. Each one is a scam program Pandora traced and exposed:
 
@@ -13,7 +13,23 @@ These are public posts. Each one is a scam program Pandora traced and exposed:
 3. **Nov 21, 2026. Cross-chain (XRPL, not Solana).** A fake $ARMY claim portal on a typo lookalike domain. Reported to X. https://x.com/Squeezecoinhq/status/2124399819321967074
 4. **Dec 6, 2026. Fake payout against an empty fund.** The @backpayfi "paid for X history" scam. The account and domain were created 6 minutes apart, and it showed $486K "confirmed" against a $0 reward fund. A victim replied that it explained where his SOL went. https://x.com/Squeezecoinhq/status/2129584821584179549
 
-Busts 1 to 3 predate the hackathon window. Bust 4 (Dec 6) was made with the existing engine. All four are the track record behind the engine that the new CoinGecko layer now sits beside; they are not part of the Dec 1–15 build.
+5. **Dec 9, 2026. SoWallet (sowallet.app): a fake reward site with a "$30,000 prize box" and a deposit-to-win leaderboard.**
+   - **Domain:** sowallet.app was registered on **Dec 1, 2026** (RDAP, Cloudflare registrar). The campaign's posts started 5 days later.
+   - **Campaign timeline, Dec 6–10:** 24 posts from the SoWallet account in about 4 days, all pointing to the same site and its Telegram. The hooks were a "Mystery Box" (claim only after one buy or sell trade), "The $30,000 SoWallet Grand Prize Box is LIVE" (Dec 7), "FIRST DEPOSIT 2X BONUS IS LIVE: deposit 5 USDT, get 10 USDT" (Dec 8), "70% OFF ALL PRE-MARKET COINS", and on Dec 9 the prize-box post: "1st Place ($10,000): only 344 PTS (just a 35 USDT deposit puts you at #1)". That post had **666 views**, 7 replies, 3 reposts and 11 likes when read on Dec 9 (X API).
+   - **Fake-reward mechanics (from the site's own code):** the deposit flow shows every user one fixed address per network. Deposits and withdrawals are rows in database tables that an admin approves or rejects. **Balances are database numbers, not on-chain balances, and withdrawals need manual admin approval.**
+   - **Money trail:**
+     - TRON deposit wallet `TWasRNGpTbk5CodHN3UPbAwGVAaVasEbp7`: **90.02 USDT in from 4 senders** (Dec 6–9). **80.91 USDT was swept on Dec 7** to `TLhUYukBuEvcAJdWVqheqaavY5mvMpu8SL` and `TDii6vao7xyWg2rKPbCPWVRpSmne8xcqYx`, between 9 minutes and about 3.5 hours after the deposits. 9.11 USDT was left.
+     - BNB Chain deposit wallet `0x2EeC3a8D5f9Dfc53b7B350182d824606a42D3339`: **holds 38.46 USDT** (plus 0.0764 BNB).
+     - Solana deposit wallet `2PJjeXzMGmQWitScS7kKNVE3jP412aJCPyg3egNFhGC2`: balance 0.00065 SOL; its transaction history was not retrieved.
+   - **User complaints, 7 of 7 replies on the prize-box post:** every reply was a complaint, none defended the site. They report a withdrawal that had not arrived, being logged out after depositing, a deposit that could not be made, a blank app, and warnings not to deposit. One reply's screenshot shows a withdrawal history with two rejections and one "Approved" 9.623 USDT withdrawal; the TRON address on that screen showed no incoming USDT in December 2026.
+   - **Unconfirmed:** who runs it; the total taken across all three wallets; whether the site blocks withdrawals for everyone (only a few user reports plus one on-chain check); its claimed exchange "listing talks". No wallet-drainer code was found in the site files that were read, and the other pages were not reviewed.
+   - Bait post: https://x.com/Sowalletapp/status/2130647096436867210
+
+<p align="center"><img src="docs/receipts/bust5-sowallet-post-666-views.png" alt="SoWallet prize-box post showing 666 views" width="420"> <img src="docs/receipts/bust5-sowallet-prize-box.jpg" alt="SoWallet $30,000 prize box with first-deposit 2x bonus and a Reward Claimed card" width="230"> <img src="docs/receipts/bust5-sowallet-withdrawal-history.jpg" alt="SoWallet withdrawal history: two rejected withdrawals and one marked Approved" width="230"></p>
+
+*Evidence for Receipt 5: the prize-box post (666 views), the "$30,000 prize box" and first-deposit 2x bonus screen, and a withdrawal history with two rejected withdrawals and one marked "Approved".*
+
+Busts 1 to 3 predate the hackathon window. Bust 4 (Dec 6) was made with the existing engine. All five are the track record behind the engine that the new CoinGecko layer now sits beside; they are not part of the Dec 1–15 build.
 
 ---
 
@@ -24,7 +40,7 @@ This repository is the entry for the **Long Tail** Solana hackathon (Superteam +
 
 **New in this repo, built from Dec 1, 2026.** Give it a Solana token mint address. It does two things at the same time:
 
-1. **Pandora engine: the scam-program trace.** It traces what is behind the token: the drainer script, the fake claim-portal network (accounts, domains, timing), lookalike domains and fake payout claims, and links the campaign across tokens and chains. This is what the four Receipts above document.
+1. **Pandora engine: the scam-program trace.** It traces what is behind the token: the drainer script, the fake claim-portal network (accounts, domains, timing), lookalike domains and fake payout claims, and links the campaign across tokens and chains. This is what the Receipts above document.
 2. **CoinGecko Onchain layer: the on-chain proof.** It pulls the token's on-chain vitals from the CoinGecko API: how old it is, how much liquidity is behind it, how many holders it has and how concentrated they are.
 
 It then merges both into **one plain-English verdict card** that leads with the scam-program findings, followed by the on-chain proof, where every flag points to the number behind it:
@@ -40,20 +56,6 @@ Why:
 🔴 Concentrated: the top 10 wallets hold 78.4% of the supply (over 65%).
 Data by CoinGecko (on-chain data provided by GeckoTerminal) - https://www.coingecko.com/en/api
 ```
-
-#### Live data: two real Solana tokens, scanned with the CoinGecko Onchain API
-
-Both cards below are real scans, run on **Dec 9, 2026 (7:17 PM CT / 2026-12-10 01:17 UTC)** with the CoinGecko Onchain endpoints listed above. The Pandora engine (the scam-program tracer, one paid scan per token) was then run on the same two tokens at about 7:31 PM CT (01:31 UTC) and its result is on the cards. Where the engine finds nothing, the card says so plainly ("No scam-program links found"); nothing is added that the engine did not return.
-
-**Established token, JUP: CAUTION.** Pool age 34 months, $3.24M liquidity, 824,806 holders. No red flags, but the top 10 wallets hold 64.7% and one wallet holds 24.8%, so it lands on CAUTION. That is the rules working as written, not a softened result. The engine scanned 17 posts from 17 accounts and found no drainer script, claim portal, fake reward site or lookalike domain. The card says "No scam-program links found".
-
-![Live verdict card for JUP, scanned Dec 9 2026](docs/live-jup-card.png)
-
-**Brand-new token, ZETH (a launchpad token, about 30 seconds old when scanned): HIGH RISK.** First pool under a minute old, $3,041 in liquidity, still on its launchpad bonding curve. CoinGecko had no holder data for it yet, so holders and top-10 show as `unknown` and are listed as data gaps instead of being guessed. The engine found no scam-program links for this ticker, and the card says "No scam-program links found". The HIGH RISK verdict here comes from the on-chain vitals alone.
-
-![Live verdict card for ZETH, scanned Dec 9 2026](docs/live-fresh-card.png)
-
-Trimmed recordings of both real responses are in `tests/fixtures/live_jup` and `tests/fixtures/live_fresh` and are replayed by the test suite. Pool age is taken from the oldest pool CoinGecko returns for the token (the pools endpoint returns up to 20), so for tokens with many pools it can understate the true age.
 
 The offline demo card below uses synthetic sample data and says so on the card. It is not a live scan.
 
@@ -119,7 +121,7 @@ python -m pandora_vitals --fixture established            # old, deep, spread ou
 python -m pandora_vitals --fixture partial --html out.html  # two endpoints missing -> CAUTION with data gaps
 ```
 
-The fixtures `fresh_sketchy`, `established` and `partial` in `tests/fixtures` are **synthetic samples shaped like the CoinGecko Onchain API responses**. They are not real market data, the addresses are random, and every offline card is labelled "OFFLINE DEMO". `live_jup` and `live_fresh` are the exception: trimmed recordings of real responses (see above).
+The fixtures `fresh_sketchy`, `established` and `partial` in `tests/fixtures` are **synthetic samples shaped like the CoinGecko Onchain API responses**. They are not real market data, the addresses are random, and every offline card is labelled "OFFLINE DEMO". `live_jup` and `live_fresh` are the exception: trimmed recordings of real CoinGecko Onchain responses.
 
 ### Tests
 
