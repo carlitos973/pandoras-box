@@ -1,0 +1,28 @@
+{
+  "_fixture_note": "SYNTHETIC SAMPLE shaped like the CoinGecko Onchain API docs. Not real market data. Addresses are random.",
+  "data": {
+    "id": "solana_KrrnQTbpJhhgrNks2rGwpDoDFyGBHzCpvUnh3JjdSUuH",
+    "type": "token",
+    "attributes": {
+      "address": "KrrnQTbpJhhgrNks2rGwpDoDFyGBHzCpvUnh3JjdSUuH",
+      "name": "Sample Fresh Token",
+      "symbol": "FRESHDEMO",
+      "mint_authority": "no",
+      "freeze_authority": "no",
+      "is_honeypot": "unknown",
+      "developer_holding_percentage": "31.2",
+      "gt_score": 18.4,
+      "gt_verified": false,
+      "holders": {
+        "count": 143,
+        "distribution_percentage": {
+          "top_10": "78.4",
+          "11_20": "4.1",
+          "21_40": "3.0",
+          "rest": "14.5"
+        },
+        "last_updated": "2026-12-09T20:00:00Z"
+      }
+    }
+  }
+}

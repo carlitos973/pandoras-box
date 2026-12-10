@@ -1,0 +1,89 @@
+{
+  "_fixture_note": "SYNTHETIC SAMPLE shaped like the CoinGecko Onchain API docs. Not real market data. Addresses are random.",
+  "data": [
+    {
+      "id": "solana_szyHSLJRq1DucVymvDupDXBexAM8FrNUUCCDraHxRwSy",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0000412",
+        "base_token_balance": "1000000",
+        "base_token_liquidity_usd": "700000.0",
+        "quote_token_liquidity_usd": "700000.0",
+        "address": "szyHSLJRq1DucVymvDupDXBexAM8FrNUUCCDraHxRwSy",
+        "name": "STEADY / SOL",
+        "pool_created_at": "2025-06-14T10:00:00Z",
+        "fdv_usd": "412000",
+        "market_cap_usd": null,
+        "volume_usd": {
+          "h24": "2300000"
+        },
+        "reserve_in_usd": "1400000",
+        "transactions": {
+          "h24": {
+            "buys": 4100,
+            "sells": 3900,
+            "buyers": 70,
+            "sellers": 60,
+            "unique_traders": 2600
+          }
+        }
+      },
+      "relationships": {
+        "dex": {
+          "data": {
+            "id": "raydium",
+            "type": "dex"
+          }
+        },
+        "base_token": {
+          "data": {
+            "id": "solana_AhrmfkzcCP6McHjmoXUZHR6iMSjktVTSWMLVd4KnSd9K",
+            "type": "token"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_Q7kB5z7WYjPgbF4d1cccaPtUNXuLUshgxjzwqHpGSzXN",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0000412",
+        "base_token_balance": "1000000",
+        "base_token_liquidity_usd": "210000.0",
+        "quote_token_liquidity_usd": "210000.0",
+        "address": "Q7kB5z7WYjPgbF4d1cccaPtUNXuLUshgxjzwqHpGSzXN",
+        "name": "STEADY / USDC",
+        "pool_created_at": "2025-07-02T08:30:00Z",
+        "fdv_usd": "412000",
+        "market_cap_usd": null,
+        "volume_usd": {
+          "h24": "610000"
+        },
+        "reserve_in_usd": "420000",
+        "transactions": {
+          "h24": {
+            "buys": 900,
+            "sells": 850,
+            "buyers": 70,
+            "sellers": 60,
+            "unique_traders": 700
+          }
+        }
+      },
+      "relationships": {
+        "dex": {
+          "data": {
+            "id": "meteora",
+            "type": "dex"
+          }
+        },
+        "base_token": {
+          "data": {
+            "id": "solana_AhrmfkzcCP6McHjmoXUZHR6iMSjktVTSWMLVd4KnSd9K",
+            "type": "token"
+          }
+        }
+      }
+    }
+  ]
+}

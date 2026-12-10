@@ -1,0 +1,28 @@
+{
+  "_fixture_note": "SYNTHETIC SAMPLE shaped like the CoinGecko Onchain API docs. Not real market data. Addresses are random.",
+  "data": {
+    "id": "solana_AhrmfkzcCP6McHjmoXUZHR6iMSjktVTSWMLVd4KnSd9K",
+    "type": "token",
+    "attributes": {
+      "address": "AhrmfkzcCP6McHjmoXUZHR6iMSjktVTSWMLVd4KnSd9K",
+      "name": "Sample Steady Token",
+      "symbol": "STEADY",
+      "mint_authority": "no",
+      "freeze_authority": "no",
+      "is_honeypot": "no",
+      "developer_holding_percentage": "3.2",
+      "gt_score": 86.1,
+      "gt_verified": true,
+      "holders": {
+        "count": 48210,
+        "distribution_percentage": {
+          "top_10": "27.6",
+          "11_20": "9.0",
+          "21_40": "11.2",
+          "rest": "52.2"
+        },
+        "last_updated": "2026-12-09T20:00:00Z"
+      }
+    }
+  }
+}

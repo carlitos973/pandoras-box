@@ -1,0 +1,15 @@
+{
+  "_fixture_note": "SYNTHETIC SAMPLE shaped like the CoinGecko Onchain API docs. Not real market data. Addresses are random.",
+  "query": "FRESHDEMO",
+  "corpus": {
+    "posts": 58,
+    "accounts": 41
+  },
+  "clusters": [
+    {
+      "verdict": "SERIAL_PROMOTER_RING",
+      "account_count": 14,
+      "evidence_incomplete": false
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "_fixture_note": "SYNTHETIC SAMPLE shaped like the CoinGecko Onchain API docs. Not real market data. Addresses are random.",
+  "data": [
+    {
+      "id": "solana_TJGUthAVqdde8z7zERL34dCs1Z7enDbNZDQe6KqbSmxz",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0000412",
+        "base_token_balance": "1000000",
+        "base_token_liquidity_usd": "1620.25",
+        "quote_token_liquidity_usd": "1620.25",
+        "address": "TJGUthAVqdde8z7zERL34dCs1Z7enDbNZDQe6KqbSmxz",
+        "name": "FRESHDEMO / SOL",
+        "pool_created_at": "2026-12-09T19:22:00Z",
+        "fdv_usd": "412000",
+        "market_cap_usd": null,
+        "volume_usd": {
+          "h24": "18450.2"
+        },
+        "reserve_in_usd": "3240.5",
+        "transactions": {
+          "h24": {
+            "buys": 120,
+            "sells": 95,
+            "buyers": 70,
+            "sellers": 60,
+            "unique_traders": 88
+          }
+        }
+      },
+      "relationships": {
+        "dex": {
+          "data": {
+            "id": "pumpswap",
+            "type": "dex"
+          }
+        },
+        "base_token": {
+          "data": {
+            "id": "solana_KrrnQTbpJhhgrNks2rGwpDoDFyGBHzCpvUnh3JjdSUuH",
+            "type": "token"
+          }
+        }
+      }
+    }
+  ]
+}
