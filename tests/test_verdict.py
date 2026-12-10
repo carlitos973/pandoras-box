@@ -95,6 +95,16 @@ class VerdictTests(unittest.TestCase):
         self.assertNotIn("top 10", v["card_text"].lower())
         self.assertNotIn("Top 10", vd.render_html(v))
 
+    def test_one_wallet_and_liquidity_above_5k_never_raise_a_flag(self):
+        for tw in (5, 20.01, 28.4, 60, 99):
+            self.assertEqual(self.thresholds(top_wallet_pct=tw), (set(), set()), tw)
+        for liq in (5000, 12_000, 22_962, 24_999.99, 25_000):
+            self.assertEqual(self.thresholds(liquidity_usd=liq), (set(), set()), liq)
+        self.assertIn("thin_liquidity", self.thresholds(liquidity_usd=4999.99)[0])   # the $5,000 red line stays
+        self.assertIn("dev_holding", self.thresholds(developer_holding_pct=20.01)[1])  # developer over 20% stays amber
+        self.assertNotIn("dev_holding", self.thresholds(developer_holding_pct=20)[1])
+        self.assertFalse([k for k in vd.THRESHOLDS if "top_wallet" in k or "liquidity_amber" in k])
+
     def test_only_age_and_liquidity_are_coingecko_red_numbers(self):
         self.assertEqual({k for k in vd.THRESHOLDS if k.endswith("_red_hours") or k.endswith("_red_usd") or "red" in k}, {"age_red_hours", "liquidity_red_usd"})
         self.assertFalse([k for k in vd.THRESHOLDS if "top10" in k])

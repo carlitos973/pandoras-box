@@ -4,10 +4,10 @@ Rules are simple, fixed and printed on the card, so every flag can be traced to 
 
   RED    token's first pool is under 2 hours old | liquidity under $5,000
          | mint authority still active | flagged as honeypot | Pandora engine traced a scam program / scam network
-  AMBER  under 24 hours old | liquidity under $25,000 | one wallet over 20%
+  AMBER  under 24 hours old
          | developer holds over 20% | freeze authority active | engine result inconclusive | under 100 holders
-  Holder concentration (top 10 wallets) is shown as data only and never raises a flag: on real coins the top
-  10 are often liquidity pools, locks and exchanges.
+  Holder concentration (top 10 wallets, largest single wallet) and liquidity above $5,000 are shown as data only
+  and never raise a flag: on real coins the biggest wallets are often liquidity pools, locks and exchanges.
   Overall: any RED -> HIGH_RISK; else any AMBER -> CAUTION; else NO_RED_FLAGS; too little data -> INCOMPLETE.
 
 "NO_RED_FLAGS" is not a safety guarantee, and the card says so.
@@ -19,8 +19,8 @@ from .engine_bridge import AMBER_CODES, OK_CODES, RED_CODES
 
 THRESHOLDS = {
     "age_red_hours": 2, "age_amber_hours": 24,
-    "liquidity_red_usd": 5_000, "liquidity_amber_usd": 25_000,
-    "top_wallet_amber_pct": 20, "dev_amber_pct": 20, "holders_amber_count": 100,
+    "liquidity_red_usd": 5_000,
+    "dev_amber_pct": 20, "holders_amber_count": 100,
 }
 CG_URL = "https://www.coingecko.com/en/api?utm_source=pandoras-box&utm_medium=referral"
 ATTRIBUTION = "Data by CoinGecko (on-chain data provided by GeckoTerminal) - https://www.coingecko.com/en/api"
@@ -81,11 +81,6 @@ def onchain_flags(v, th=THRESHOLDS):
     if liq is not None:
         if liq < th["liquidity_red_usd"]:
             out.append(_flag("red", "thin_liquidity", f"Thin liquidity: only about {usd(liq)} sits in its pools (under {usd(th['liquidity_red_usd'])}). A small sale can move the price a lot.", "coingecko"))
-        elif liq < th["liquidity_amber_usd"]:
-            out.append(_flag("amber", "low_liquidity", f"Low liquidity: about {usd(liq)} in its pools (under {usd(th['liquidity_amber_usd'])}).", "coingecko"))
-    tw = v.get("top_wallet_pct")
-    if tw is not None and tw > th["top_wallet_amber_pct"]:
-        out.append(_flag("amber", "whale", f"One wallet holds {pct(tw)} of the supply.", "coingecko"))
     dev = v.get("developer_holding_pct")
     if dev is not None and dev > th["dev_amber_pct"]:
         out.append(_flag("amber", "dev_holding", f"The developer wallet holds {pct(dev)} of the supply.", "coingecko"))
@@ -170,7 +165,9 @@ def build_verdict(mint, vitals, engine=None, mode="live", now=None, thresholds=T
             "liquidity_usd": vitals.get("liquidity_usd"), "volume_h24_usd": vitals.get("volume_h24_usd"),
             "first_pool_age_hours": vitals.get("first_pool_age_hours"), "pool_count": vitals.get("pool_count"),
             "holders_count": (vitals.get("holders") or {}).get("count"), "top10_pct": vitals.get("top10_pct"),
-            "top_wallet_pct": vitals.get("top_wallet_pct")}
+            "top_wallet_pct": vitals.get("top_wallet_pct"),
+            "mint_authority": vitals.get("mint_authority"), "freeze_authority": vitals.get("freeze_authority"),
+            "developer_holding_pct": vitals.get("developer_holding_pct")}
     verdict = {
         "mint": mint, "symbol": sym, "name": name, "verdict": level, "headline": HEADLINE[level],
         "mode": mode, "generated_at": now.isoformat(), "flags": flags, "numbers": nums, "gaps": gaps,
@@ -190,6 +187,21 @@ def _stamp(d):
         return "time unknown"
 
 
+def checks_line(n):
+    """Token settings from CoinGecko /info, shown as plain data. Empty when CoinGecko returned none of them."""
+    def auth(x):
+        x = str(x or "").lower()
+        return "on" if x == "yes" else "off" if x == "no" else None
+    parts = []
+    for label, key in (("mint authority", "mint_authority"), ("freeze authority", "freeze_authority")):
+        a = auth(n.get(key))
+        if a:
+            parts.append(f"{label} {a}")
+    if n.get("developer_holding_pct") is not None:
+        parts.append(f"developer holds {pct(n['developer_holding_pct'])}")
+    return " | ".join(parts)
+
+
 def render_text(d):
     title = f"{d['headline']}" + (f": ${d['symbol']}" if d.get("symbol") else "")
     if d.get("name"):
@@ -206,6 +218,9 @@ def render_text(d):
         f"age {ago(n['first_pool_age_hours'])}", f"liquidity {usd(n['liquidity_usd'])}",
         f"holders {n['holders_count']:,}" if n.get("holders_count") is not None else "holders unknown",
         f"FDV {usd(n['fdv_usd'])}", f"24h volume {usd(n['volume_h24_usd'])}"]))
+    ck = checks_line(n)
+    if ck:
+        L.append("Token checks: " + ck)
     L.append("")
     shown = [f for f in d["flags"] if f["level"] != "info"]
     if shown:
@@ -229,6 +244,7 @@ def render_html(d):
              ("Holders", f"{n['holders_count']:,}" if n.get("holders_count") is not None else "unknown"),
              ("Pools", f"{n['pool_count']:,}" if n.get("pool_count") is not None else "unknown"),
              ("FDV", usd(n["fdv_usd"])), ("24h volume", usd(n["volume_h24_usd"]))]
+    ck = checks_line(n)
     cells = "".join(f"<div><b>{e(v)}</b><small>{e(k)}</small></div>" for k, v in stats)
     banner = '<p class="demo">OFFLINE DEMO: recorded sample data, not a live scan.</p>' if d.get("mode") == "fixture" else ""
     if d.get("mode") == "live":
@@ -241,11 +257,11 @@ h1{{font-size:22px;margin:0 0 4px}}.mint{{font:12px monospace;color:#8b94a3;word
 .v-HIGH_RISK h1{{color:#ff5c5c}}.v-CAUTION h1{{color:#ffa94d}}.v-NO_RED_FLAGS h1{{color:#51cf66}}.v-INCOMPLETE h1{{color:#adb5bd}}
 .stats{{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}}.stats div{{background:#0e1116;border-radius:8px;padding:10px}}
 .stats b{{display:block;font-size:17px}}small{{color:#8b94a3}}ul{{padding-left:0;list-style:none}}li{{margin:8px 0}}
-.gaps li{{color:#8b94a3;font-size:14px}}.demo{{background:#3b2f10;color:#ffd43b;padding:8px 12px;border-radius:8px}}.live{{background:#10301c;color:#69db7c;padding:8px 12px;border-radius:8px}}
+.checks{{color:#c3c9d4;font-size:14px;margin:0 0 6px}}.gaps li{{color:#8b94a3;font-size:14px}}.demo{{background:#3b2f10;color:#ffd43b;padding:8px 12px;border-radius:8px}}.live{{background:#10301c;color:#69db7c;padding:8px 12px;border-radius:8px}}
 .badge{{display:inline-block;margin-top:14px;padding:6px 10px;border:1px solid #2a303a;border-radius:8px;color:#e8eaed;text-decoration:none;font-size:13px}}
 .disc{{color:#8b94a3;font-size:12px;margin-top:14px}}</style>
 <div class="card v-{e(d['verdict'])}">{banner}<h1>Pandora's Box verdict: {title}</h1><div class="mint">{e(d['mint'])}</div>
-<div class="stats">{cells}</div><ul>{rows}</ul>{('<p><small>Data gaps</small></p><ul class="gaps">' + gaps + '</ul>') if gaps else ''}
+<div class="stats">{cells}</div>{('<p class="checks">Token checks: ' + e(ck) + '</p>') if ck else ''}<ul>{rows}</ul>{('<p><small>Data gaps</small></p><ul class="gaps">' + gaps + '</ul>') if gaps else ''}
 <a class="badge" href="{CG_URL}">Data by CoinGecko</a> <a class="badge" href="https://www.geckoterminal.com?utm_source=pandoras-box&utm_medium=referral">On-chain data provided by GeckoTerminal</a>
 <p class="disc">{e(DISCLAIMER)}</p></div></html>"""
 

@@ -1,0 +1,645 @@
+{
+ "_fixture_note": "Recorded from the live CoinGecko Onchain API on 2026-12-10, trimmed to the fields Pandora uses. Data by CoinGecko / GeckoTerminal.",
+ "data": [
+  {
+   "id": "solana_SjMBQ2Qu1zhWFrtdLDg6vkxTZ2gE8gxfeNBP6LstLjj",
+   "type": "pool",
+   "attributes": {
+    "address": "SjMBQ2Qu1zhWFrtdLDg6vkxTZ2gE8gxfeNBP6LstLjj",
+    "name": "Squeeze / SOL",
+    "pool_created_at": "2025-07-29T01:33:23Z",
+    "reserve_in_usd": "8790.6056",
+    "volume_usd": {
+     "h24": "7.8560195641"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 12,
+      "sells": 16,
+      "buyers": 7,
+      "sellers": 6,
+      "unique_traders": 11
+     }
+    },
+    "fdv_usd": "15997.7574707078",
+    "market_cap_usd": null
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora-damm-v2",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_8UwXvBTM62DwSKtb3EspP7sKNvwJr7uBEMAScR3j4EKp",
+   "type": "pool",
+   "attributes": {
+    "address": "8UwXvBTM62DwSKtb3EspP7sKNvwJr7uBEMAScR3j4EKp",
+    "name": "Squeeze / USDC",
+    "pool_created_at": "2026-11-30T17:22:57Z",
+    "reserve_in_usd": "352.6299",
+    "volume_usd": {
+     "h24": "6.5762200758"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 14,
+      "sells": 10,
+      "buyers": 4,
+      "sellers": 5,
+      "unique_traders": 8
+     }
+    },
+    "fdv_usd": "16226.2568223822",
+    "market_cap_usd": null
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora-damm-v2",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_5udqSRSCx1cDrwPJsRkQgo2vUHEYjQndSkqSrn2tXfES",
+   "type": "pool",
+   "attributes": {
+    "address": "5udqSRSCx1cDrwPJsRkQgo2vUHEYjQndSkqSrn2tXfES",
+    "name": "Squeeze / SOL",
+    "pool_created_at": "2025-07-29T00:42:53Z",
+    "reserve_in_usd": "29297.1129",
+    "volume_usd": {
+     "h24": "0.0"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 0,
+      "sells": 0,
+      "buyers": 0,
+      "sellers": 0,
+      "unique_traders": null
+     }
+    },
+    "fdv_usd": "57939.3974105641",
+    "market_cap_usd": null
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora-dbc",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_CxrY13WmdK9FccQz2VQKNqWtE8TAKYkJfiBpV7EUULhh",
+   "type": "pool",
+   "attributes": {
+    "address": "CxrY13WmdK9FccQz2VQKNqWtE8TAKYkJfiBpV7EUULhh",
+    "name": "GOLD / Squeeze",
+    "pool_created_at": "2025-07-29T04:25:35Z",
+    "reserve_in_usd": "3041.8297",
+    "volume_usd": {
+     "h24": "0.0"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 0,
+      "sells": 0,
+      "buyers": 0,
+      "sellers": 0,
+      "unique_traders": null
+     }
+    },
+    "fdv_usd": "357640.759823991",
+    "market_cap_usd": null
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "orca",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_3ZEkwVKCZHSTEb1MqkcwggEoWJoP5QJtQJs7e9H9zoh2",
+   "type": "pool",
+   "attributes": {
+    "address": "3ZEkwVKCZHSTEb1MqkcwggEoWJoP5QJtQJs7e9H9zoh2",
+    "name": "Squeeze / SOL",
+    "pool_created_at": "2025-07-29T01:38:56Z",
+    "reserve_in_usd": "1638.3578",
+    "volume_usd": {
+     "h24": "0.0"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 0,
+      "sells": 0,
+      "buyers": 0,
+      "sellers": 0,
+      "unique_traders": null
+     }
+    },
+    "fdv_usd": "597221.036295631",
+    "market_cap_usd": null
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_FpEDEnCfLMDKizVyFV5pf5vbxu9ukp8ev7ZQ4Lns68VJ",
+   "type": "pool",
+   "attributes": {
+    "address": "FpEDEnCfLMDKizVyFV5pf5vbxu9ukp8ev7ZQ4Lns68VJ",
+    "name": "Squeeze / SOL",
+    "pool_created_at": "2025-07-31T17:53:33Z",
+    "reserve_in_usd": "1074.159",
+    "volume_usd": {
+     "h24": "0.0"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 0,
+      "sells": 0,
+      "buyers": 0,
+      "sellers": 0,
+      "unique_traders": null
+     }
+    },
+    "fdv_usd": "423437.437922348",
+    "market_cap_usd": null
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "orca",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_5hbY2JJw1dz9iv9EjSPdjb8MSMaFNb14snzBm7yB35Le",
+   "type": "pool",
+   "attributes": {
+    "address": "5hbY2JJw1dz9iv9EjSPdjb8MSMaFNb14snzBm7yB35Le",
+    "name": "Squeeze / SOL",
+    "pool_created_at": "2025-07-29T09:27:54Z",
+    "reserve_in_usd": "566.6975",
+    "volume_usd": {
+     "h24": "0.0"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 0,
+      "sells": 0,
+      "buyers": 0,
+      "sellers": 0,
+      "unique_traders": null
+     }
+    },
+    "fdv_usd": "278108.213242939",
+    "market_cap_usd": null
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_5a4iGJHkDMSEG5Reyep9tQD4JR9KjPFwNw3Y54J1Xksd",
+   "type": "pool",
+   "attributes": {
+    "address": "5a4iGJHkDMSEG5Reyep9tQD4JR9KjPFwNw3Y54J1Xksd",
+    "name": "Squeeze / SOL",
+    "pool_created_at": "2025-07-29T01:37:31Z",
+    "reserve_in_usd": "507.5935",
+    "volume_usd": {
+     "h24": "0.0"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 0,
+      "sells": 0,
+      "buyers": 0,
+      "sellers": 0,
+      "unique_traders": null
+     }
+    },
+    "fdv_usd": "37984.5477213714",
+    "market_cap_usd": null
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_6mnYQYb8y1bvpakjF9hbzuyVb115d4cDsHgoSkLn82Fk",
+   "type": "pool",
+   "attributes": {
+    "address": "6mnYQYb8y1bvpakjF9hbzuyVb115d4cDsHgoSkLn82Fk",
+    "name": "poom / Squeeze",
+    "pool_created_at": "2025-08-02T00:03:57Z",
+    "reserve_in_usd": "141.9295",
+    "volume_usd": {
+     "h24": "0.0"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 0,
+      "sells": 0,
+      "buyers": 0,
+      "sellers": 0,
+      "unique_traders": null
+     }
+    },
+    "fdv_usd": "17793.6927764288",
+    "market_cap_usd": null
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora-damm-v2",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_92W69CEUHPBvP3DrJU8ePWvpNVz1UqwgxPssfyhYaAtD",
+   "type": "pool",
+   "attributes": {
+    "address": "92W69CEUHPBvP3DrJU8ePWvpNVz1UqwgxPssfyhYaAtD",
+    "name": "Squeeze / SOL",
+    "pool_created_at": "2025-07-29T21:31:32Z",
+    "reserve_in_usd": "94.1743",
+    "volume_usd": {
+     "h24": "0.0"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 0,
+      "sells": 0,
+      "buyers": 0,
+      "sellers": 0,
+      "unique_traders": null
+     }
+    },
+    "fdv_usd": "385677.12173461",
+    "market_cap_usd": null
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora-damm-v2",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_D5KKDZ3sCJkDvZX4xRoSPqcfk2z1srEQfg8XXYeKovb6",
+   "type": "pool",
+   "attributes": {
+    "address": "D5KKDZ3sCJkDvZX4xRoSPqcfk2z1srEQfg8XXYeKovb6",
+    "name": "Squeeze / SOL",
+    "pool_created_at": "2025-07-29T09:53:48Z",
+    "reserve_in_usd": "79.7123",
+    "volume_usd": {
+     "h24": "0.0"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 0,
+      "sells": 0,
+      "buyers": 0,
+      "sellers": 0,
+      "unique_traders": null
+     }
+    },
+    "fdv_usd": "229848.003218586",
+    "market_cap_usd": null
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_Am8Qmza4xvqV3UfEXbUqrMVWFY32sSGYLKCwhnwnWvGn",
+   "type": "pool",
+   "attributes": {
+    "address": "Am8Qmza4xvqV3UfEXbUqrMVWFY32sSGYLKCwhnwnWvGn",
+    "name": "Squeeze / SOL",
+    "pool_created_at": "2025-07-29T02:11:39Z",
+    "reserve_in_usd": "3.3497",
+    "volume_usd": {
+     "h24": "0.0"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 0,
+      "sells": 0,
+      "buyers": 0,
+      "sellers": 0,
+      "unique_traders": null
+     }
+    },
+    "fdv_usd": "61718.4171330008",
+    "market_cap_usd": null
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora-damm-v2",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_3fMNMyvWg6MbWQCPXtTdWLVs5uNujseYhAwXgqopaMXt",
+   "type": "pool",
+   "attributes": {
+    "address": "3fMNMyvWg6MbWQCPXtTdWLVs5uNujseYhAwXgqopaMXt",
+    "name": "Squeeze / SOL",
+    "pool_created_at": "2025-07-29T01:33:53Z",
+    "reserve_in_usd": "0.6431",
+    "volume_usd": {
+     "h24": "0.0"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 0,
+      "sells": 0,
+      "buyers": 0,
+      "sellers": 0,
+      "unique_traders": null
+     }
+    },
+    "fdv_usd": "8320.0023203049",
+    "market_cap_usd": null
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora-damm-v2",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_8Z5NyeKrvJsCpzeNuBdXCK3Kcg3ZTfK5fcNR7RgFtmsf",
+   "type": "pool",
+   "attributes": {
+    "address": "8Z5NyeKrvJsCpzeNuBdXCK3Kcg3ZTfK5fcNR7RgFtmsf",
+    "name": "Squeeze / SOL",
+    "pool_created_at": "2025-07-29T02:52:56Z",
+    "reserve_in_usd": "0.5159",
+    "volume_usd": {
+     "h24": "0.0"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 0,
+      "sells": 0,
+      "buyers": 0,
+      "sellers": 0,
+      "unique_traders": null
+     }
+    },
+    "fdv_usd": "434706.373919083",
+    "market_cap_usd": null
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "orca",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_4bh2KKR77HcG23ofNQZDnNisMYgfbzxyQCT21EthHJ8J",
+   "type": "pool",
+   "attributes": {
+    "address": "4bh2KKR77HcG23ofNQZDnNisMYgfbzxyQCT21EthHJ8J",
+    "name": "Squeeze / SOL",
+    "pool_created_at": "2025-08-26T22:39:59Z",
+    "reserve_in_usd": "0.0837",
+    "volume_usd": {
+     "h24": "0.0"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 0,
+      "sells": 0,
+      "buyers": 0,
+      "sellers": 0,
+      "unique_traders": null
+     }
+    },
+    "fdv_usd": "20647.5966446846",
+    "market_cap_usd": null
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora-damm-v2",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_5wrLrZBZaompRnQAu2PgczC8Pq9YTDUEGxpd2Tv28JV9",
+   "type": "pool",
+   "attributes": {
+    "address": "5wrLrZBZaompRnQAu2PgczC8Pq9YTDUEGxpd2Tv28JV9",
+    "name": "Squeeze / SOL",
+    "pool_created_at": "2025-07-29T02:15:28Z",
+    "reserve_in_usd": "0.0899",
+    "volume_usd": {
+     "h24": "0.0"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 0,
+      "sells": 0,
+      "buyers": 0,
+      "sellers": 0,
+      "unique_traders": null
+     }
+    },
+    "fdv_usd": "301300.797559079",
+    "market_cap_usd": null
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora-damm-v2",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_9xfFuKsciDq9K86Dkt7yDzqBusGUAwpEnQGuFvaMk2qL",
+   "type": "pool",
+   "attributes": {
+    "address": "9xfFuKsciDq9K86Dkt7yDzqBusGUAwpEnQGuFvaMk2qL",
+    "name": "Squeeze / SOL",
+    "pool_created_at": "2025-08-27T01:03:32Z",
+    "reserve_in_usd": "0.0228",
+    "volume_usd": {
+     "h24": "0.0"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 0,
+      "sells": 0,
+      "buyers": 0,
+      "sellers": 0,
+      "unique_traders": null
+     }
+    },
+    "fdv_usd": "19137.3351932962",
+    "market_cap_usd": null
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora-damm-v2",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_BYavCRybhtbGi2aXjW6tsPbiFTbqe4Bu63RcE13YVgXR",
+   "type": "pool",
+   "attributes": {
+    "address": "BYavCRybhtbGi2aXjW6tsPbiFTbqe4Bu63RcE13YVgXR",
+    "name": "Squeeze / SOL",
+    "pool_created_at": "2025-08-27T01:13:11Z",
+    "reserve_in_usd": "0.0173",
+    "volume_usd": {
+     "h24": "0.0"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 0,
+      "sells": 0,
+      "buyers": 0,
+      "sellers": 0,
+      "unique_traders": 0
+     }
+    },
+    "fdv_usd": "19096.1908049433",
+    "market_cap_usd": null
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora-damm-v2",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_3ksVcnvWDp4S5fgv1WEmeE6QAi6SVUTyfxoXqmdJyvVT",
+   "type": "pool",
+   "attributes": {
+    "address": "3ksVcnvWDp4S5fgv1WEmeE6QAi6SVUTyfxoXqmdJyvVT",
+    "name": "Squeeze / SOL",
+    "pool_created_at": "2025-08-26T22:54:32Z",
+    "reserve_in_usd": "0.0214",
+    "volume_usd": {
+     "h24": "0.0"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 0,
+      "sells": 0,
+      "buyers": 0,
+      "sellers": 0,
+      "unique_traders": null
+     }
+    },
+    "fdv_usd": "24210.4574632437",
+    "market_cap_usd": null
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora-damm-v2",
+      "type": "dex"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_E1tmT32edmeWn1Vv21ZitXMCjPxGwDHhMR3Z5sDkNQ9C",
+   "type": "pool",
+   "attributes": {
+    "address": "E1tmT32edmeWn1Vv21ZitXMCjPxGwDHhMR3Z5sDkNQ9C",
+    "name": "Squeeze / SOL",
+    "pool_created_at": "2025-08-27T00:18:31Z",
+    "reserve_in_usd": "0.003670255905",
+    "volume_usd": {
+     "h24": "0.0"
+    },
+    "transactions": {
+     "h24": {
+      "buys": 0,
+      "sells": 0,
+      "buyers": 0,
+      "sellers": 0,
+      "unique_traders": null
+     }
+    },
+    "fdv_usd": "12327.918953687",
+    "market_cap_usd": null
+   },
+   "relationships": {
+    "dex": {
+     "data": {
+      "id": "meteora-damm-v2",
+      "type": "dex"
+     }
+    }
+   }
+  }
+ ]
+}

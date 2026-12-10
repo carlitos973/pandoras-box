@@ -1,0 +1,252 @@
+{
+ "_fixture_note": "Recorded from the live CoinGecko Onchain API on 2026-12-10, trimmed to the fields Pandora uses. Data by CoinGecko / GeckoTerminal.",
+ "data": {
+  "id": "solana_AmSLebuF5rPu1GeWswy9TV5baQtQzKVsGGrK5raEbunt",
+  "type": "top_holder",
+  "attributes": {
+   "last_updated_at": "2026-12-10T01:37:31.145Z",
+   "holders": [
+    {
+     "rank": 1,
+     "address": "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC",
+     "label": null,
+     "percentage": "28.4288"
+    },
+    {
+     "rank": 2,
+     "address": "5H45n4GYcU48zjMRb93E1BZAMLrQ54xByrqneNXDdc8T",
+     "label": null,
+     "percentage": "5.9646"
+    },
+    {
+     "rank": 3,
+     "address": "2PEiCg79tacpqBe7BwZnXTsuR3NecQMLgqUpc88KNdXw",
+     "label": null,
+     "percentage": "2.7917"
+    },
+    {
+     "rank": 4,
+     "address": "EFzzc6avDRtDNMT7ghecePHBizKba1jNji7bsV3s4R6A",
+     "label": null,
+     "percentage": "2.7395"
+    },
+    {
+     "rank": 5,
+     "address": "6mqkusPSDP4ydAhC2RVusir6Q6t34NfTneZaqZm4FGFJ",
+     "label": null,
+     "percentage": "2.6367"
+    },
+    {
+     "rank": 6,
+     "address": "3Z9aDakCNwEQ74d1YvCPj9YCLToR587fDF8oa98VCsMt",
+     "label": null,
+     "percentage": "2.6299"
+    },
+    {
+     "rank": 7,
+     "address": "2SkjZ6xc7qPEKt6xYzyG5eW7efe7RL9Xy9d6FX9WBTRU",
+     "label": null,
+     "percentage": "2.3651"
+    },
+    {
+     "rank": 8,
+     "address": "4ZipUds89tYUwGwWv4RhWYpFTmhTbFGFZqXwMuDvcKHz",
+     "label": null,
+     "percentage": "2.1916"
+    },
+    {
+     "rank": 9,
+     "address": "B9N8XFjwGc4Dirm2HRNnxbrVrW2k8n6jVjrYrdqWtPf7",
+     "label": null,
+     "percentage": "2.1348"
+    },
+    {
+     "rank": 10,
+     "address": "HZY5wWQ7iAzMsVDRtFvM6qePdNPGVwHCekfsu2pKDRAk",
+     "label": null,
+     "percentage": "2.1118"
+    },
+    {
+     "rank": 11,
+     "address": "FXx4PsqTQSeTAR1txMibGNiUhHjxBv5tvPKAvXUX86Lw",
+     "label": null,
+     "percentage": "2.1003"
+    },
+    {
+     "rank": 12,
+     "address": "FiQkvAdHGbtAzttehMHuwFGYpu4bGgeqp1yo21oLo9Co",
+     "label": null,
+     "percentage": "1.8516"
+    },
+    {
+     "rank": 13,
+     "address": "AskmPgudz8YsKpPQFfv11pTg9FcSz5xyFXqZtbwzfv2M",
+     "label": null,
+     "percentage": "1.7533"
+    },
+    {
+     "rank": 14,
+     "address": "JBou47F8R2KSU6sBJF9SqV7VoPqeCSqGjiKzqBofGcNb",
+     "label": null,
+     "percentage": "1.7006"
+    },
+    {
+     "rank": 15,
+     "address": "EGSA9vSmBNaBK9WdJJPbNXZ7UWzg7b28SiM1EGfRKvsY",
+     "label": null,
+     "percentage": "1.5888"
+    },
+    {
+     "rank": 16,
+     "address": "Fo4epfAFc1csdH6ZtX95M4tUb7koshuahkBCSKy7me52",
+     "label": null,
+     "percentage": "1.5879"
+    },
+    {
+     "rank": 17,
+     "address": "C4PJXMHMV4DGC6mrqwoCgtimTQS7vftb8wXY3SZqAdaF",
+     "label": null,
+     "percentage": "1.5723"
+    },
+    {
+     "rank": 18,
+     "address": "GahDHcxVsD2P8nyYtnjYnSxTvdmGHNmrm6A7JjouaBgn",
+     "label": null,
+     "percentage": "1.5526"
+    },
+    {
+     "rank": 19,
+     "address": "zr2aeVALjc23KEWuy9fLUfWXxQToQiymvr1zfPft1hY",
+     "label": null,
+     "percentage": "1.4564"
+    },
+    {
+     "rank": 20,
+     "address": "2gCSyi7GjQuW9eSwPhthq5wFpgwgUX141CQkGXhAC3yk",
+     "label": null,
+     "percentage": "1.4433"
+    },
+    {
+     "rank": 21,
+     "address": "AoAXsR7oERzsJTN7nRCAsgxphpM7KZd8HPEYuytEbAe2",
+     "label": null,
+     "percentage": "1.4012"
+    },
+    {
+     "rank": 22,
+     "address": "DNfuF1L62WWyW3pNakVkyGGFzVVhj4Yr52jSmdTyeBHm",
+     "label": null,
+     "percentage": "1.3712"
+    },
+    {
+     "rank": 23,
+     "address": "9FAjfRRoFXfvpRXwBhUXSUy35ZbM3MM1hUP14JSRA8T6",
+     "label": null,
+     "percentage": "1.2681"
+    },
+    {
+     "rank": 24,
+     "address": "6VNKn8VZvywoP5cMtgtk2QvfxDQXbWSuxfVsuD8Bepz2",
+     "label": null,
+     "percentage": "1.2609"
+    },
+    {
+     "rank": 25,
+     "address": "5Cxy5Jo4boN58mNZCkoW1p7zoRjKb3iLhBN88xQiVx2M",
+     "label": null,
+     "percentage": "1.2542"
+    },
+    {
+     "rank": 26,
+     "address": "4MYoC71WZMaNM8tJe176ptS1hwvS6ceJtwiWSSxoBFNa",
+     "label": null,
+     "percentage": "1.2195"
+    },
+    {
+     "rank": 27,
+     "address": "oczbdvTjYyMNAx1t9EAxx8ZJnVbn8bXKy2B6gFVcJ33",
+     "label": null,
+     "percentage": "1.1397"
+    },
+    {
+     "rank": 28,
+     "address": "2nwjFTPyUrQfpiMvSCMpZxgAAixcLRb29bUhD38MrSVv",
+     "label": null,
+     "percentage": "1.0958"
+    },
+    {
+     "rank": 29,
+     "address": "6TfRQJ5KFR6MWWEMuwzrSDj1gLZK2pfboA6EtZk3Fbam",
+     "label": null,
+     "percentage": "1.0626"
+    },
+    {
+     "rank": 30,
+     "address": "GV1RUr5G2oyk3ZUUauEbC3hSwV3dzt8xqqZXRohX2WAu",
+     "label": null,
+     "percentage": "1.0331"
+    },
+    {
+     "rank": 31,
+     "address": "BxSNb3vWq917jt1YnQmU6sSbBHEh84qPe2SPM4Ux17Mh",
+     "label": null,
+     "percentage": "1.0271"
+    },
+    {
+     "rank": 32,
+     "address": "FSzTTH8NXPiKisyF83kt5GUYn8gSARg65RczRA9GWdG5",
+     "label": null,
+     "percentage": "1.0208"
+    },
+    {
+     "rank": 33,
+     "address": "DicoaiZB2Z38kohQdvWxzm1SwR6GLuB5mkp976ToHV45",
+     "label": null,
+     "percentage": "1.0061"
+    },
+    {
+     "rank": 34,
+     "address": "4qaYYESTd7bWJzEZpYsnKRJcJnszb5LXuW86XciLV287",
+     "label": null,
+     "percentage": "0.8627"
+    },
+    {
+     "rank": 35,
+     "address": "315VwdYZ5XCTKz8hS7yL43a7hAmf7xGEgLyokVojyG7g",
+     "label": null,
+     "percentage": "0.818"
+    },
+    {
+     "rank": 36,
+     "address": "Dgq5gnfWRHz2kvZP9RmuMZCj5S9FXn2BUSgeY9usZsSy",
+     "label": null,
+     "percentage": "0.7513"
+    },
+    {
+     "rank": 37,
+     "address": "VJPDpmkz4DHbwSADUmB4Jpm9moSQMskNLkTdubp2t8g",
+     "label": null,
+     "percentage": "0.6789"
+    },
+    {
+     "rank": 38,
+     "address": "6SuxJz4VaTET6Kix8v6vAyHegGHFpE7cz6Ya8WbbHyEU",
+     "label": null,
+     "percentage": "0.6714"
+    },
+    {
+     "rank": 39,
+     "address": "3MofABzwyTBQaorEaqA3VcdPY3PdRVj2kcgvjJ3mREkR",
+     "label": null,
+     "percentage": "0.6317"
+    },
+    {
+     "rank": 40,
+     "address": "5Fsj59Bq72kQiTWGhLptir6xhpiMAoVFY9aqvDrDnny8",
+     "label": null,
+     "percentage": "0.5037"
+    }
+   ]
+  }
+ }
+}

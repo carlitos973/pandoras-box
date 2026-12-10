@@ -1,0 +1,34 @@
+{
+ "_fixture_note": "Recorded from the live CoinGecko Onchain API on 2026-12-10, trimmed to the fields Pandora uses. Data by CoinGecko / GeckoTerminal.",
+ "data": {
+  "id": "solana_AmSLebuF5rPu1GeWswy9TV5baQtQzKVsGGrK5raEbunt",
+  "type": "token",
+  "attributes": {
+   "address": "AmSLebuF5rPu1GeWswy9TV5baQtQzKVsGGrK5raEbunt",
+   "name": "Squeeze Coin",
+   "symbol": "Squeeze",
+   "mint_authority": "no",
+   "freeze_authority": "no",
+   "is_honeypot": "unknown",
+   "developer_holding_percentage": "0.0",
+   "gt_score": 50.909090909090914,
+   "gt_verified": true,
+   "holders": {
+    "count": 1119,
+    "distribution_percentage": {
+     "top_10": "53.9945",
+     "11_20": "16.6071",
+     "21_40": "20.078",
+     "rest": "9.3204"
+    },
+    "last_updated": "2026-12-10T01:37:31Z"
+   },
+   "launchpad_details": {
+    "graduation_percentage": 101.67,
+    "completed": false,
+    "completed_at": null,
+    "migrated_destination_pool_address": null
+   }
+  }
+ }
+}
