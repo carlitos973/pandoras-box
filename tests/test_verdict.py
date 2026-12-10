@@ -23,7 +23,7 @@ class VerdictTests(unittest.TestCase):
     def test_fresh_token_is_high_risk_with_the_three_headline_flags(self):
         v = run("fresh_sketchy")
         self.assertEqual(v["verdict"], "HIGH_RISK")
-        self.assertTrue({"very_new", "thin_liquidity", "concentrated", "serial_promoter_ring"} <= codes(v, "red"))
+        self.assertTrue({"very_new", "thin_liquidity", "concentrated", "scam_program"} <= codes(v, "red"))
         self.assertIn("38 minutes", v["card_text"]); self.assertIn("$3,240", v["card_text"]); self.assertIn("78.4%", v["card_text"])
         self.assertIn("Data by CoinGecko", v["card_text"])
 
@@ -49,13 +49,27 @@ class VerdictTests(unittest.TestCase):
 
     def test_engine_red_flag_alone_makes_high_risk(self):
         c, _ = fixture_client("established")
-        eng = normalize({"clusters": [{"verdict": "SYBIL_RING", "account_count": 9, "accounts": ["@someone"]}]})
+        eng = normalize({"clusters": [{"verdict": "FAKE_CLAIM_PORTAL", "account_count": 9, "accounts": ["@someone"]}]})
 
         class E:
             name = "file"
             def run(self, q): return eng
         v = scan(mint_of("established"), client=c, engine=E(), now=NOW)
         self.assertEqual(v["verdict"], "HIGH_RISK"); self.assertNotIn("someone", json.dumps(v))
+
+    def test_posting_pattern_clusters_are_never_displayed_or_scored(self):
+        # Carlos's standing rule: Pandora's Box is framed around scam programs, never posting patterns.
+        for code in ("SERIAL_PROMOTER_RING", "SYBIL_RING", "UNCLEAR"):
+            c, _ = fixture_client("established")
+            eng = normalize({"clusters": [{"verdict": code, "account_count": 4, "publish_gate_reasons": ["weak"]}]})
+
+            class E:
+                name = "file"
+                def run(self, q): return eng
+            v = scan(mint_of("established"), client=c, engine=E(), now=NOW)
+            self.assertEqual(v["verdict"], "NO_RED_FLAGS", code)
+            self.assertFalse([f for f in v["flags"] if f["source"] == "pandora" and f["code"] != "no_scam_links"], code)
+            self.assertIn("No scam-program links found", v["card_text"])
 
     def thresholds(self, **vitals):
         base = {"first_pool_age_hours": 100, "liquidity_usd": 1e6, "top10_pct": 10, "holders": {"count": 5000}}

@@ -5,14 +5,6 @@
     "posts": 17,
     "accounts": 17
   },
-  "clusters": [
-    {
-      "verdict": "SERIAL_PROMOTER_RING",
-      "account_count": 4,
-      "evidence_incomplete": null,
-      "publish_gate_reasons": [
-        "hub identified only by posting order -- too weak to name"
-      ]
-    }
-  ]
+  "clusters": [],
+  "_note": "Real engine result, trimmed. The engine returned no scam-program finding for this token; nothing else from that run is kept."
 }

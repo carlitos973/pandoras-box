@@ -7,7 +7,7 @@ from pandora_vitals import pandora_sx_alert as sx, verdict as vd
 from pandora_vitals.engine_bridge import FileEngine
 from pandora_vitals.pipeline import scan
 
-BANNED = re.compile(r"promot|pumper|\bpump\b|shill|raid|chatter", re.I)
+BANNED = re.compile(r"promot|pumper|\bpump\b|shill|raid|chatter|posting[ -]?(cluster|pattern)|coordinated[ -]?(posting|cluster)|fake[ -]?engagement", re.I)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -24,7 +24,7 @@ class WordingTests(unittest.TestCase):
         self.assertNotIn("CAUTION", sx.ALERT_VERDICTS)
 
     def test_verdict_cards(self):
-        for fx in ("fresh_sketchy", "established", "partial"):
+        for fx in ("fresh_sketchy", "established", "partial", "live_jup", "live_fresh"):
             v = card_for(fx)
             self.assertIsNone(BANNED.search(v["card_text"]), fx)
             self.assertIsNone(BANNED.search(vd.render_html(v)), fx)

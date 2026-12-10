@@ -33,7 +33,6 @@ It then merges both into **one plain-English verdict card** that leads with the 
 Pandora's Box verdict - HIGH RISK: $FRESHDEMO
 Key numbers: age 38 minutes | liquidity $3,240 | top 10 hold 78.4% | holders 143 | ...
 Why:
-🔴 Coordinated scam network: 14 linked accounts spreading the same lure, tied to an operator behind several tokens.
 🔴 Scam-program trace (EXAMPLE DATA): the same fake claim-portal script hit 7 tokens within 21 seconds
 🔴 Claim-portal network (EXAMPLE DATA): 34 posts, 27 accounts and 4 domains
 🔴 Brand new: its first trading pool was created 38 minutes ago (under 2 hours).
@@ -46,11 +45,11 @@ Data by CoinGecko (on-chain data provided by GeckoTerminal) - https://www.coinge
 
 Both cards below are real scans, run on **Dec 9, 2026 (7:17 PM CT / 2026-12-10 01:17 UTC)** with the CoinGecko Onchain endpoints listed above. The Pandora engine (the scam-program tracer, one paid scan per token) was then run on the same two tokens at about 7:31 PM CT (01:31 UTC) and its result is on the cards. Where the engine finds nothing, the card says so plainly ("No scam-program links found"); nothing is added that the engine did not return.
 
-**Established token, JUP: CAUTION.** Pool age 34 months, $3.24M liquidity, 824,806 holders. No red flags, but the top 10 wallets hold 64.7% and one wallet holds 24.8%, so it lands on CAUTION. That is the rules working as written, not a softened result. The engine scanned 17 posts from 17 accounts and found no drainer script, claim portal, fake reward site or lookalike domain. It did flag one cluster of 4 accounts that posted identical copy within minutes. The engine itself rates that evidence as weak (it could not name an operator), so the card shows it as an unconfirmed amber flag and not as a confirmed scam network.
+**Established token, JUP: CAUTION.** Pool age 34 months, $3.24M liquidity, 824,806 holders. No red flags, but the top 10 wallets hold 64.7% and one wallet holds 24.8%, so it lands on CAUTION. That is the rules working as written, not a softened result. The engine scanned 17 posts from 17 accounts and found no drainer script, claim portal, fake reward site or lookalike domain. The card says "No scam-program links found".
 
 ![Live verdict card for JUP, scanned Dec 9 2026](docs/live-jup-card.png)
 
-**Brand-new token, ZETH (a launchpad token, about 30 seconds old when scanned): HIGH RISK.** First pool under a minute old, $3,041 in liquidity, still on its launchpad bonding curve. CoinGecko had no holder data for it yet, so holders and top-10 show as `unknown` and are listed as data gaps instead of being guessed. The engine scan for this ticker returned no clusters, and the card says "No scam-program links found". The HIGH RISK verdict here comes from the on-chain vitals alone.
+**Brand-new token, ZETH (a launchpad token, about 30 seconds old when scanned): HIGH RISK.** First pool under a minute old, $3,041 in liquidity, still on its launchpad bonding curve. CoinGecko had no holder data for it yet, so holders and top-10 show as `unknown` and are listed as data gaps instead of being guessed. The engine found no scam-program links for this ticker, and the card says "No scam-program links found". The HIGH RISK verdict here comes from the on-chain vitals alone.
 
 ![Live verdict card for ZETH, scanned Dec 9 2026](docs/live-fresh-card.png)
 

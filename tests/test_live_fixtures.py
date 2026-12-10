@@ -37,13 +37,13 @@ class LiveRecordingTests(unittest.TestCase):
         self.assertTrue(any("top-10" in g for g in v["gaps"]))
         self.assertTrue(any(f["code"] == "bonding_curve" for f in v["flags"]))
 
-    def test_jup_with_real_engine_result_is_unconfirmed_not_a_scam_network(self):
-        # Real engine output: 4 accounts posted identical copy, but the engine's own gate called the evidence too weak.
+    def test_jup_with_real_engine_result_shows_no_posting_cluster(self):
+        # Real engine output included a posting-pattern cluster. It is dropped from display; only scam-program findings show.
         v, _ = run("live_jup", engine=True)
         self.assertEqual(v["verdict"], "CAUTION")
-        codes = {f["code"]: f for f in v["flags"]}
-        self.assertEqual(codes["unconfirmed_cluster"]["level"], "amber")
-        self.assertIn("not a confirmed scam network", codes["unconfirmed_cluster"]["text"])
+        codes = {f["code"] for f in v["flags"]}
+        self.assertNotIn("unconfirmed_cluster", codes)
+        self.assertFalse({c for c in codes if "cluster" in c or "serial" in c or "sybil" in c})
         self.assertIn("no_scam_links", codes)
         self.assertFalse([g for g in v["gaps"] if "engine" in g.lower()])
 

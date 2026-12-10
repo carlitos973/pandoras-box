@@ -115,23 +115,25 @@ def engine_flags(e):
     out = []
     if not e or not e.get("available"):
         return out
-    net = {"SERIAL_PROMOTER_RING": "Coordinated scam network: {n} linked accounts spreading the same lure, tied to an operator behind several tokens.",
-           "SYBIL_RING": "Coordinated scam network: {n} linked accounts spreading the same lure."}
+    # Posting-pattern cluster results (SERIAL_PROMOTER_RING, SYBIL_RING, UNCLEAR) are never displayed: Pandora's Box is
+    # framed around scam programs, not posting patterns. Only scam-program cluster codes are shown.
+    scam_program = {
+        "DRAINER": "Wallet drainer traced behind this token: connecting a wallet can empty it.",
+        "WALLET_DRAINER": "Wallet drainer traced behind this token: connecting a wallet can empty it.",
+        "FAKE_CLAIM_PORTAL": "Fake claim portal traced behind this token: a lookalike site built to steal wallet access.",
+        "FAKE_REWARD_SITE": "Fake reward site traced behind this token: a \"get paid\" page built to drain wallets.",
+        "LOOKALIKE_DOMAIN": "Lookalike domain traced behind this token: a typo copy of a real project's site.",
+        "SCAM": "Scam program traced behind this token.",
+    }
+    shown = False
     for c in e.get("clusters", []):
-        code, n = c["verdict"], c.get("account_count") or 0
-        inc = " The evidence is incomplete." if c.get("evidence_incomplete") else ""
-        if code in RED_CODES and c.get("weak"):
-            out.append(_flag("amber", "unconfirmed_cluster", f"Coordinated posting cluster, unconfirmed: {n} linked accounts posted the same copy within minutes. The engine rates the evidence as weak (it could not name an operator), so this is not a confirmed scam network.{inc}", "pandora"))
-        elif code in RED_CODES:
-            what = net.get(code, f"Pandora traced a scam program behind this token: {code.replace('_', ' ').lower()}.").format(n=n)
-            out.append(_flag("red", code.lower(), what + inc, "pandora"))
-        elif code in AMBER_CODES:
-            out.append(_flag("amber", "unclear_coordination", f"Pandora's engine found {n} linked accounts spreading the same lure but could not settle it either way.{inc}", "pandora"))
-        elif code in OK_CODES:
-            out.append(_flag("ok", "no_scam_network", "Pandora's engine checked the posts it sampled and found no scam network behind this token.", "pandora"))
+        what = scam_program.get(c["verdict"])
+        if what:
+            inc = " The evidence is incomplete." if c.get("evidence_incomplete") else ""
+            out.append(_flag("red", c["verdict"].lower(), what + inc, "pandora")); shown = True
     for f in e.get("findings", []):
         out.append(_flag("red", "scam_program", f, "pandora"))
-    if not e.get("findings") and not any(c["verdict"] in RED_CODES and not c.get("weak") for c in e.get("clusters", [])):
+    if not e.get("findings") and not shown:
         sampled = f" ({e['posts']} posts from {e['accounts']} accounts)" if e.get("posts") and e.get("accounts") else ""
         out.append(_flag("ok", "no_scam_links", f"No scam-program links found: the engine returned no drainer script, fake claim portal, fake reward site or lookalike domain in the posts it sampled{sampled}.", "pandora"))
     return out
