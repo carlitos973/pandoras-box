@@ -54,7 +54,10 @@ def normalize(raw, source="file"):
             n = int(c.get("account_count") or 0)
         except (TypeError, ValueError):
             n = 0
-        clusters.append({"verdict": code, "account_count": n, "evidence_incomplete": bool(c.get("evidence_incomplete"))})
+        # The engine's own publish gate lists reasons it considers the evidence too weak (for example "hub identified
+        # only by posting order"). A non-empty list marks the cluster as unconfirmed. The reason text names nobody.
+        weak = bool(c.get("weak")) or bool(c.get("publish_gate_reasons"))
+        clusters.append({"verdict": code, "account_count": n, "evidence_incomplete": bool(c.get("evidence_incomplete")), "weak": weak})
     extra = [str(f)[:200] for f in (list(raw.get("flags") or []) + list(raw.get("findings") or [])) if isinstance(f, str) and f.strip()][:5]
     corpus = raw.get("corpus") if isinstance(raw.get("corpus"), dict) else {}
     return {"available": True, "source": source, "reason": None, "query": raw.get("query"),

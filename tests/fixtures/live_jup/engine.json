@@ -1,0 +1,18 @@
+{
+  "query": "JUP",
+  "engine": "pandora_scan (Pandora MCP), run 2026-12-10T01:31Z",
+  "corpus": {
+    "posts": 17,
+    "accounts": 17
+  },
+  "clusters": [
+    {
+      "verdict": "SERIAL_PROMOTER_RING",
+      "account_count": 4,
+      "evidence_incomplete": null,
+      "publish_gate_reasons": [
+        "hub identified only by posting order -- too weak to name"
+      ]
+    }
+  ]
+}

@@ -120,7 +120,9 @@ def engine_flags(e):
     for c in e.get("clusters", []):
         code, n = c["verdict"], c.get("account_count") or 0
         inc = " The evidence is incomplete." if c.get("evidence_incomplete") else ""
-        if code in RED_CODES:
+        if code in RED_CODES and c.get("weak"):
+            out.append(_flag("amber", "unconfirmed_cluster", f"Coordinated posting cluster, unconfirmed: {n} linked accounts posted the same copy within minutes. The engine rates the evidence as weak (it could not name an operator), so this is not a confirmed scam network.{inc}", "pandora"))
+        elif code in RED_CODES:
             what = net.get(code, f"Pandora traced a scam program behind this token: {code.replace('_', ' ').lower()}.").format(n=n)
             out.append(_flag("red", code.lower(), what + inc, "pandora"))
         elif code in AMBER_CODES:
@@ -129,8 +131,9 @@ def engine_flags(e):
             out.append(_flag("ok", "no_scam_network", "Pandora's engine checked the posts it sampled and found no scam network behind this token.", "pandora"))
     for f in e.get("findings", []):
         out.append(_flag("red", "scam_program", f, "pandora"))
-    if not e.get("clusters") and not e.get("findings"):
-        out.append(_flag("ok", "no_scam_network", "Pandora's engine found no scam network in the posts it sampled.", "pandora"))
+    if not e.get("findings") and not any(c["verdict"] in RED_CODES and not c.get("weak") for c in e.get("clusters", [])):
+        sampled = f" ({e['posts']} posts from {e['accounts']} accounts)" if e.get("posts") and e.get("accounts") else ""
+        out.append(_flag("ok", "no_scam_links", f"No scam-program links found: the engine returned no drainer script, fake claim portal, fake reward site or lookalike domain in the posts it sampled{sampled}.", "pandora"))
     return out
 
 

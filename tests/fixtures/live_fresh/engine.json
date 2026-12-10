@@ -1,0 +1,6 @@
+{
+  "query": "ZETH",
+  "engine": "pandora_scan (Pandora MCP), run 2026-12-10T01:32Z",
+  "clusters": [],
+  "note": "Engine scan finished with no clusters (verdict 'none' in the scan log). The post/account counts were not captured for this run."
+}

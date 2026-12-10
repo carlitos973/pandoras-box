@@ -44,13 +44,13 @@ Data by CoinGecko (on-chain data provided by GeckoTerminal) - https://www.coinge
 
 #### Live data: two real Solana tokens, scanned with the CoinGecko Onchain API
 
-Both cards below are real scans, run on **Dec 9, 2026 (7:17 PM CT / 2026-12-10 01:17 UTC)** with the CoinGecko Onchain endpoints listed above. No Pandora scam-program trace was attached to these two runs, and each card says so in its data gaps.
+Both cards below are real scans, run on **Dec 9, 2026 (7:17 PM CT / 2026-12-10 01:17 UTC)** with the CoinGecko Onchain endpoints listed above. The Pandora engine (the scam-program tracer, one paid scan per token) was then run on the same two tokens at about 7:31 PM CT (01:31 UTC) and its result is on the cards. Where the engine finds nothing, the card says so plainly ("No scam-program links found"); nothing is added that the engine did not return.
 
-**Established token, JUP: CAUTION.** Pool age 34 months, $3.24M liquidity, 824,806 holders. No red flags, but the top 10 wallets hold 64.7% and one wallet holds 24.8%, so it lands on CAUTION. That is the rules working as written, not a softened result.
+**Established token, JUP: CAUTION.** Pool age 34 months, $3.24M liquidity, 824,806 holders. No red flags, but the top 10 wallets hold 64.7% and one wallet holds 24.8%, so it lands on CAUTION. That is the rules working as written, not a softened result. The engine scanned 17 posts from 17 accounts and found no drainer script, claim portal, fake reward site or lookalike domain. It did flag one cluster of 4 accounts that posted identical copy within minutes. The engine itself rates that evidence as weak (it could not name an operator), so the card shows it as an unconfirmed amber flag and not as a confirmed scam network.
 
 ![Live verdict card for JUP, scanned Dec 9 2026](docs/live-jup-card.png)
 
-**Brand-new token, ZETH (a launchpad token, about 30 seconds old when scanned): HIGH RISK.** First pool under a minute old, $3,041 in liquidity, still on its launchpad bonding curve. CoinGecko had no holder data for it yet, so holders and top-10 show as `unknown` and are listed as data gaps instead of being guessed.
+**Brand-new token, ZETH (a launchpad token, about 30 seconds old when scanned): HIGH RISK.** First pool under a minute old, $3,041 in liquidity, still on its launchpad bonding curve. CoinGecko had no holder data for it yet, so holders and top-10 show as `unknown` and are listed as data gaps instead of being guessed. The engine scan for this ticker returned no clusters, and the card says "No scam-program links found". The HIGH RISK verdict here comes from the on-chain vitals alone.
 
 ![Live verdict card for ZETH, scanned Dec 9 2026](docs/live-fresh-card.png)
 
@@ -128,7 +128,7 @@ The fixtures `fresh_sketchy`, `established` and `partial` in `tests/fixtures` ar
 python -m unittest discover -s tests -v
 ```
 
-39 tests, all offline, using fixtures and mocked transports: URL, header and 40-holder cap; the 60-second cache (including expiry); error handling for 401/403/404/429/500, bad JSON and network failures; threshold boundaries (exactly 2 hours, $5,000 and 65% are not red); partial and total data loss; the CoinGecko and engine calls overlapping in time; the engine failing without breaking the on-chain half; the alert staying dry unless `PANDORA_SX_LIVE=1`; the key never appearing in any output; and replays of the two real recorded responses (a mature token that lands on CAUTION, and a brand-new token with empty holder data that lands on HIGH RISK).
+41 tests, all offline, using fixtures and mocked transports: URL, header and 40-holder cap; the 60-second cache (including expiry); error handling for 401/403/404/429/500, bad JSON and network failures; threshold boundaries (exactly 2 hours, $5,000 and 65% are not red); partial and total data loss; the CoinGecko and engine calls overlapping in time; the engine failing without breaking the on-chain half; the alert staying dry unless `PANDORA_SX_LIVE=1`; the key never appearing in any output; and replays of the two real recorded responses (a mature token that lands on CAUTION, and a brand-new token with empty holder data that lands on HIGH RISK).
 
 ### What was built from Dec 1 onward
 
